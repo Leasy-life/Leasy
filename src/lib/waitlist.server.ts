@@ -91,6 +91,22 @@ async function sendCodeEmail(to: string, firstName: string, code: string) {
   }
 }
 
+// A short, secret-free reason shown under the error so setup problems can be
+// told apart (missing setting, database, or email) without reading server logs.
+function describeFailure(err: unknown): string {
+  const message = err instanceof Error ? err.message : String(err);
+  let reason: string;
+  if (message.startsWith("Missing")) reason = `setup: ${message.split(".")[0]}`;
+  else if (message.startsWith("waitlist"))
+    reason = `database: ${message.replace(/^waitlist \w+ failed: /, "")}`;
+  else if (message.startsWith("Resend error"))
+    reason = `email: ${message.replace(/^Resend error /, "")}`;
+  else reason = `other: ${message}`;
+  return reason
+    .replace(/(sb_secret_|re_)[A-Za-z0-9_-]+/g, "[hidden]")
+    .slice(0, 160);
+}
+
 export async function requestWaitlistCode(
   input: WaitlistInput,
 ): Promise<RequestCodeResult> {
@@ -138,7 +154,8 @@ export async function requestWaitlistCode(
     return {
       ok: false,
       error:
-        "We couldn't send your code right now. Please try again in a few minutes.",
+        "We couldn't send your code right now. Please try again in a few minutes. " +
+        `(Details: ${describeFailure(err)})`,
     };
   }
 }
@@ -191,6 +208,9 @@ export async function verifyWaitlistCode(
     return { ok: true };
   } catch (err) {
     console.error("[waitlist] verifyWaitlistCode", err);
-    return { ok: false, error: "Something went wrong. Please try again." };
+    return {
+      ok: false,
+      error: `Something went wrong. Please try again. (Details: ${describeFailure(err)})`,
+    };
   }
 }
