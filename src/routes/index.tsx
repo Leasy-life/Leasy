@@ -102,7 +102,7 @@ function Landing() {
             </p>
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <Button asChild size="lg" className="w-full sm:w-auto">
-                <a href="#waitlist">Sign up to preview the app</a>
+                <a href="#waitlist">Join the waitlist to preview the app</a>
               </Button>
               <Button
                 asChild
@@ -186,7 +186,8 @@ function Landing() {
           className="mx-auto max-w-3xl scroll-mt-20 px-5 py-20"
         >
           <h2 className="text-3xl sm:text-4xl">
-            Sign up to preview the app and see the future of student housing.
+            Join the waitlist to preview the app and see the future of student
+            housing.
           </h2>
           <p className="mt-3 text-muted-foreground">
             Students, landlords, and anyone renting near campus are welcome.

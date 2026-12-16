@@ -77,7 +77,7 @@ function About() {
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg">
             <Link to="/" hash="waitlist">
-              Sign up to preview the app
+              Join the waitlist to preview the app
             </Link>
           </Button>
           <Button asChild variant="outline" size="lg">

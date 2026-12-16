@@ -50,7 +50,7 @@ export function PreviewGate({ children }: { children: ReactNode }) {
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary">
           <Lock className="h-7 w-7" />
         </span>
-        <h1 className="mt-5 text-2xl">Sign up to preview the app</h1>
+        <h1 className="mt-5 text-2xl">Join the waitlist to preview the app</h1>
         <p className="mt-2 text-muted-foreground">
           Join the waitlist to preview the app and see the future of student
           housing.
