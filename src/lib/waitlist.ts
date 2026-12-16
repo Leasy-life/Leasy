@@ -13,11 +13,12 @@ export const ROLE_LABELS: Record<Role, string> = {
 export const LOOKING_FOR_BY_ROLE: Record<Role, readonly string[]> = {
   student: ["Sublease", "New Roommate", "Next Year's Place"],
   landlord: [
-    "Rent out a room",
-    "Rent out a whole place",
-    "Find tenants for next year",
+    "Find a tenant for a room",
+    "Find a tenant for a sublease",
+    "Find tenants for a house (2-5 units)",
+    "Find tenants for an apartment (1-4 units)",
   ],
-  other: ["Find a place", "Rent out a place", "Just curious"],
+  other: ["Find housing", "Find a sublease", "Find a tenant"],
 };
 
 const ALL_LOOKING_FOR = new Set(Object.values(LOOKING_FOR_BY_ROLE).flat());
