@@ -1,0 +1,6 @@
+// Cloudflare Workers settings. The build (nitro) merges this into the
+// generated .output/server/wrangler.json, so only put stable settings here.
+// "name" must match the Worker name in the Cloudflare dashboard.
+{
+  "name": "leasy"
+}
