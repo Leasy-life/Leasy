@@ -55,6 +55,8 @@ export const waitlistSchema = z
     lookingFor: z.string().refine((v) => ALL_LOOKING_FOR.has(v), {
       message: "Pick what you're after",
     }),
+    // Cloudflare Turnstile token proving a real browser sent this signup.
+    turnstileToken: z.string().max(4096).optional(),
   })
   .superRefine((v, ctx) => {
     // Students can use any email for now: many school inboxes block codes from

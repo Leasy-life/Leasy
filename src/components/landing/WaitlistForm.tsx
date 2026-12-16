@@ -37,8 +37,10 @@ const ROLE_ICONS = {
 } as const;
 import {
   requestWaitlistCodeFn,
+  getTurnstileSiteKeyFn,
   verifyWaitlistCodeFn,
 } from "@/lib/waitlist.functions";
+import { Turnstile } from "./Turnstile";
 
 type Step = "form" | "verify" | "done";
 
@@ -64,6 +66,33 @@ export function WaitlistForm() {
   const [resending, setResending] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Bot check: undefined while loading, null when it isn't set up yet.
+  const [siteKey, setSiteKey] = useState<string | null | undefined>(undefined);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  // Bumped after each use, because a Turnstile token works only once.
+  const [turnstileRound, setTurnstileRound] = useState(0);
+
+  useEffect(() => {
+    getTurnstileSiteKeyFn()
+      .then((r) => setSiteKey(r.siteKey))
+      .catch(() => setSiteKey(null));
+  }, []);
+
+  const botCheck = siteKey ? (
+    <Turnstile
+      key={`${step}-${turnstileRound}`}
+      siteKey={siteKey}
+      onToken={setTurnstileToken}
+    />
+  ) : null;
+
+  // Returns an error message when the bot check hasn't finished yet.
+  function botCheckPending(): string | null {
+    if (siteKey === undefined) return "One moment, still loading. Try again.";
+    if (siteKey && !turnstileToken)
+      return "One moment while we check you're not a bot, then try again.";
+    return null;
+  }
 
   useEffect(() => {
     if (step === "done") unlockPreview();
@@ -85,7 +114,12 @@ export function WaitlistForm() {
   // Saves the signup and emails a code. Returns an error message, or null on success.
   async function sendCode(input: WaitlistInput): Promise<string | null> {
     try {
-      const result = await requestWaitlistCodeFn({ data: input });
+      const token = turnstileToken;
+      setTurnstileToken("");
+      setTurnstileRound((n) => n + 1);
+      const result = await requestWaitlistCodeFn({
+        data: { ...input, turnstileToken: token || undefined },
+      });
       if (!result.ok) return result.error;
       if (result.alreadyConfirmed) {
         setStep("done");
@@ -112,6 +146,11 @@ export function WaitlistForm() {
       return;
     }
     setErrors({});
+    const waiting = botCheckPending();
+    if (waiting) {
+      setFormError(waiting);
+      return;
+    }
     setFormError("");
     setSubmitting(true);
     const error = await sendCode(parsed.data);
@@ -123,6 +162,11 @@ export function WaitlistForm() {
     const parsed = waitlistSchema.safeParse(values);
     if (!parsed.success) {
       setStep("form");
+      return;
+    }
+    const waiting = botCheckPending();
+    if (waiting) {
+      setCodeError(waiting);
       return;
     }
     setResending(true);
@@ -210,6 +254,7 @@ export function WaitlistForm() {
               : "Code expired."}
           </p>
         </div>
+        {botCheck}
         <div className="mt-6 flex flex-wrap gap-3">
           <Button
             type="submit"
@@ -373,6 +418,7 @@ export function WaitlistForm() {
               ) : null}
             </div>
           </div>
+          {botCheck}
           {formError ? (
             <p className="mt-5 text-sm text-destructive">{formError}</p>
           ) : null}
