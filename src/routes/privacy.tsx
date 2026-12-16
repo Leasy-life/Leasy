@@ -9,7 +9,7 @@ export const Route = createFileRoute("/privacy")({
       {
         name: "description",
         content:
-          "What information Leasy collects, why, who we share it with, and the privacy rights you have.",
+          "How Leasy collects, uses, and protects your personal information, and the privacy rights you have.",
       },
     ],
   }),
@@ -22,169 +22,182 @@ function Privacy() {
       title="Privacy Policy"
       intro={
         <p>
-          {BUSINESS_NAME} ("we", "us") runs leasy.life. This policy explains
-          what we collect, why we collect it, and the choices you have. The
-          short version: we collect only what we need to run the waitlist and
-          answer your messages, and we never sell your information.
+          This Privacy Policy explains how {BUSINESS_NAME} ("we", "us", or
+          "our") collects, uses, shares, and protects personal information when
+          you visit our website or use our services (together, the "Services").
+          By using the Services, you agree to the practices described in this
+          policy.
         </p>
       }
     >
-      <h2>Information we collect</h2>
-      <h3>When you join the waitlist</h3>
+      <h2>1. Information we collect</h2>
+      <h3>Information you give us</h3>
       <ul>
-        <li>Whether you are a student, landlord, or something else</li>
-        <li>Your first name</li>
-        <li>Your email address</li>
-        <li>The school or schools you pick</li>
-        <li>What you are looking for (for example, a single room)</li>
         <li>
-          A one-time verification code, which we store only in scrambled
-          (hashed) form, plus when it was sent and how many wrong tries were
-          made
+          <strong>Contact details</strong>, such as your name and email address.
+        </li>
+        <li>
+          <strong>Profile and preference details</strong>, such as whether you
+          are a student or a property owner, the schools you are interested in,
+          and the type of housing you are looking for or offering.
+        </li>
+        <li>
+          <strong>Communications</strong>, such as messages you send us and the
+          content of your requests.
         </li>
       </ul>
-      <h3>When you use the contact form</h3>
-      <ul>
-        <li>Your email address, the subject, and your message</li>
-      </ul>
-      <h3>Collected automatically</h3>
+      <h3>Information collected automatically</h3>
       <ul>
         <li>
-          Our hosting and security providers process technical data such as your
-          IP address, browser type, and the pages you request, so the site can
-          load and so we can block bots and abuse.
+          <strong>Device and usage information</strong>, such as your IP
+          address, browser type, operating system, pages viewed, and the dates
+          and times of your visits.
+        </li>
+        <li>
+          <strong>Information from cookies and similar technologies</strong>, as
+          described below.
         </li>
       </ul>
       <p>
-        We do not collect payment details, government ID numbers, or precise
-        location. We do not use advertising or analytics trackers.
+        We do not knowingly collect sensitive personal information, such as
+        government ID numbers, financial account details, or precise
+        geolocation.
       </p>
 
-      <h2>How we use it</h2>
+      <h2>2. How we use your information</h2>
       <ul>
-        <li>To confirm your email and add you to the waitlist</li>
+        <li>To provide, operate, and maintain the Services</li>
         <li>
-          To tell you when Leasy launches at your school, and to send related
-          product updates (you can unsubscribe at any time)
+          To verify your email address and manage your account or waitlist spot
         </li>
         <li>
-          To understand which schools and kinds of housing to launch first
+          To send you service messages and updates about the Services, which you
+          can opt out of at any time
         </li>
-        <li>To reply to your messages</li>
-        <li>To keep the site secure and prevent spam and fraud</li>
-        <li>To meet legal obligations</li>
+        <li>To respond to your questions and requests</li>
+        <li>To understand how the Services are used and to improve them</li>
+        <li>
+          To detect, prevent, and address fraud, spam, abuse, and security
+          issues
+        </li>
+        <li>To comply with legal obligations and enforce our terms</li>
       </ul>
 
-      <h2>Who we share it with</h2>
+      <h2>3. How we share your information</h2>
       <p>
         We do not sell your personal information, and we do not share it for
-        cross-context behavioral advertising. We share it only with service
-        providers who process it for us under contract:
+        cross-context behavioral advertising. We may share it only:
       </p>
       <ul>
         <li>
-          <strong>Supabase</strong> stores the waitlist database.
+          <strong>With service providers</strong> that perform services for us
+          under contract, such as website hosting, data storage, email delivery,
+          security and anti-bot protection, and mapping. They may use your
+          information only to provide those services to us.
         </li>
         <li>
-          <strong>Resend</strong> sends our emails, including your verification
-          code and contact-form messages.
+          <strong>For legal reasons</strong>, when we believe in good faith that
+          disclosure is required by law, or is needed to protect the rights,
+          property, or safety of our users, the public, or us.
         </li>
         <li>
-          <strong>Cloudflare</strong> hosts the site and runs Turnstile, a bot
-          check on our forms.
+          <strong>In a business transfer</strong>, such as a merger,
+          acquisition, or sale of assets, subject to this policy.
         </li>
         <li>
-          <strong>Google Workspace</strong> hosts our team inbox, where
-          contact-form messages arrive.
+          <strong>With your consent</strong>, or at your direction.
         </li>
       </ul>
+
+      <h2 id="cookies">4. Cookies and similar technologies</h2>
       <p>
-        The app preview shows maps with tiles loaded from OpenStreetMap, which
-        receives your IP address when the map loads. We may also disclose
-        information if the law requires it, to protect people's safety, or as
-        part of a merger or sale of the business.
+        We use cookies, browser storage, and similar technologies only as needed
+        to run the Services, for example to remember your settings and to keep
+        the Services secure. We do not use advertising cookies. You can control
+        or delete cookies and stored data through your browser settings, but
+        some parts of the Services may not work without them.
+      </p>
+      <p>
+        <strong>Do Not Track and Global Privacy Control.</strong> We do not
+        track you across third-party websites. We treat a Global Privacy Control
+        signal as a request to opt out of the sale or sharing of your personal
+        information.
       </p>
 
-      <h2 id="cookies">Cookies and local storage</h2>
+      <h2>5. How long we keep your information</h2>
       <p>
-        We do not use advertising or analytics cookies. The site stores a small
-        note in your browser's local storage to remember that you joined the
-        waitlist, so the app preview stays unlocked, along with your preview
-        settings. Cloudflare Turnstile may store data needed to tell people from
-        bots. All of these are needed for the site to work, so we do not ask for
-        cookie consent. You can clear them at any time in your browser settings.
-      </p>
-      <p>
-        <strong>Do Not Track and Global Privacy Control.</strong> Because we do
-        not track you across other sites or sell or share your information, we
-        have nothing to switch off when your browser sends these signals. We
-        will treat a Global Privacy Control signal as a request to opt out of
-        any selling or sharing if we ever start doing either.
+        We keep personal information only as long as needed for the purposes
+        described in this policy, unless a longer period is required or
+        permitted by law. When we no longer need it, we delete it or make it
+        anonymous.
       </p>
 
-      <h2>How long we keep it</h2>
+      <h2>6. Your privacy rights</h2>
+      <p>Depending on where you live, you may have the right to:</p>
       <ul>
-        <li>
-          Waitlist details: until you ask us to delete them, or until we close
-          the waitlist, whichever comes first.
-        </li>
-        <li>Verification codes: they expire after 10 minutes.</li>
-        <li>
-          Contact messages: as long as needed to answer you and keep a record of
-          the conversation.
-        </li>
-      </ul>
-
-      <h2>Your choices and rights</h2>
-      <p>You can ask us at any time to:</p>
-      <ul>
-        <li>Tell you what personal information we hold about you</li>
-        <li>Correct it</li>
-        <li>Delete it, including removing you from the waitlist</li>
-        <li>Stop sending you emails</li>
+        <li>Know what personal information we have collected about you</li>
+        <li>Access and receive a copy of your personal information</li>
+        <li>Correct inaccurate personal information</li>
+        <li>Delete your personal information</li>
+        <li>Opt out of the sale or sharing of your personal information</li>
+        <li>Opt out of marketing emails</li>
       </ul>
       <p>
-        If you live in California, the California Consumer Privacy Act (as
-        amended by the CPRA) gives you these rights, plus the right to opt out
-        of the sale or sharing of personal information (we do neither) and the
-        right not to be treated differently for using your rights. Residents of
-        other places may have similar rights, and we honor these requests for
-        everyone.
+        <strong>California residents.</strong> Under the California Consumer
+        Privacy Act, as amended by the California Privacy Rights Act, you have
+        the rights listed above, plus the right to limit the use of sensitive
+        personal information and the right not to be discriminated against for
+        exercising your rights. In the past 12 months, we have collected the
+        categories of information described in Section 1, for the purposes in
+        Section 2, and disclosed them only as described in Section 3. We have
+        not sold or shared personal information.
       </p>
       <p>
-        To make a request, use our <Link to="/contact">contact form</Link> with
-        the email you signed up with. We may email you to confirm the request
-        came from you. You can also have an authorized agent make a request for
-        you. We will respond within 45 days.
-      </p>
-
-      <h2>Security</h2>
-      <p>
-        Your waitlist details are stored in a database that only our server can
-        read, and verification codes are hashed. No system is perfectly secure,
-        so we cannot promise absolute security, but we will tell you if a breach
-        affects your information as the law requires.
+        To make a request, contact us through our{" "}
+        <Link to="/contact">contact form</Link>. We will verify your request
+        using information you have given us, and we will respond within the time
+        required by law. You may use an authorized agent to make a request for
+        you.
       </p>
 
-      <h2>Children</h2>
+      <h2>7. Security</h2>
       <p>
-        Leasy is for college students, landlords, and other adults. It is not
-        meant for anyone under 18, and we do not knowingly collect information
-        from children under 13. If you think a child has given us information,
-        contact us and we will delete it.
+        We use reasonable administrative, technical, and physical safeguards to
+        protect personal information. However, no method of transmission or
+        storage is completely secure, and we cannot guarantee absolute security.
       </p>
 
-      <h2>Changes to this policy</h2>
+      <h2>8. Children's privacy</h2>
       <p>
-        If we change this policy, we will update the date at the top of this
-        page. If the change is significant, we will also email people on the
-        waitlist.
+        The Services are not directed to children under 13, and you must be at
+        least 18 to use them. We do not knowingly collect personal information
+        from children under 13. If you believe a child has given us personal
+        information, please contact us and we will delete it.
       </p>
 
-      <h2>Contact</h2>
+      <h2>9. Third-party links</h2>
       <p>
-        {BUSINESS_NAME}, {BUSINESS_LOCATION}. Reach us through our{" "}
+        The Services may link to websites or services run by others. We are not
+        responsible for their privacy practices, so please review their privacy
+        policies.
+      </p>
+
+      <h2>10. Changes to this policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time. When we do, we will
+        change the "Last updated" date above, and if the changes are significant
+        we will notify you, for example by email.
+      </p>
+
+      <h2>11. Contact us</h2>
+      <p>
+        If you have questions about this Privacy Policy, contact us through our{" "}
         <Link to="/contact">contact form</Link>.
+      </p>
+      <p>
+        {BUSINESS_NAME}
+        <br />
+        {BUSINESS_LOCATION}
       </p>
     </LegalPage>
   );
