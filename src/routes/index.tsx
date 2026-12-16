@@ -19,13 +19,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Leasy verifies student posters, keeps a 48-hour response clock, and lets you tour and search with friends. Join the waitlist to preview the app.",
+          "Leasy is building a simpler way to find off-campus student housing: verified posters, clear response windows, and group search. Join the waitlist to preview the app.",
       },
       { property: "og:title", content: "Leasy — Student Housing Made Easier" },
       {
         property: "og:description",
         content:
-          "Verified subleases, real tour times, and no ghosting. Join the Leasy waitlist for early access.",
+          "Student housing with verified posters, clear tour times, and less ghosting. Join the Leasy waitlist for early access.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -46,22 +46,22 @@ const FEATURES = [
   {
     icon: Clock,
     title: "Fast Responses",
-    body: "Every step has a countdown. Miss a window and the chat disappears — so listings stay active and responsive.",
+    body: "Each step will have a response window. If a poster doesn't reply in time, the listing is released, so listings stay active.",
   },
   {
     icon: ShieldCheck,
     title: "Real People",
-    body: "Every poster is verified with their university email, so you're always talking to a real student.",
+    body: "Student posters will confirm their university email, so you know you're talking to a real student.",
   },
   {
     icon: CalendarCheck,
     title: "Simple Scheduling",
-    body: "Pick from available tour times. Confirm instantly. Show up. Done.",
+    body: "Pick from available tour times, confirm, and show up.",
   },
   {
     icon: Eye,
     title: "See What's Happening",
-    body: "Watch your application move through the process. Touring → Landlord Review → Approved. No mystery.",
+    body: "Follow your application through each stage, from touring to landlord review to a decision.",
   },
   {
     icon: Users,
@@ -80,12 +80,12 @@ function Landing() {
     <div className="min-h-screen scroll-smooth bg-background text-foreground">
       <SiteHeader />
 
-      <main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
         {/* Hero */}
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--background),color-mix(in_oklab,var(--secondary)_80%,var(--background)))]" />
           <div className="mx-auto flex min-h-[calc(100svh-3.75rem)] max-w-4xl flex-col justify-center px-5 py-20 text-center">
-            <span className="mx-auto rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+            <span className="mx-auto rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-secondary-foreground">
               Early access for the first 100 students
             </span>
             <img
@@ -97,8 +97,8 @@ function Landing() {
               Housing Is Hard, We Make It Leasy
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
-              Find your next place in days, not months. Leasy connects you with
-              verified roommates and sublets that actually respond.
+              Spend less time chasing replies. Leasy is being built to connect
+              you with verified posters, roommates, and sublets that respond.
             </p>
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <Button asChild size="lg" className="w-full sm:w-auto">

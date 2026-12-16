@@ -239,6 +239,9 @@ export function WaitlistForm() {
           <Input
             id="code"
             inputMode="numeric"
+            autoComplete="one-time-code"
+            aria-invalid={!!codeError}
+            aria-describedby={codeError ? "code-error" : undefined}
             maxLength={6}
             placeholder="123456"
             value={code}
@@ -246,7 +249,13 @@ export function WaitlistForm() {
             className="text-center text-lg tracking-[0.4em]"
           />
           {codeError ? (
-            <p className="text-sm text-destructive">{codeError}</p>
+            <p
+              id="code-error"
+              role="alert"
+              className="text-sm text-destructive"
+            >
+              {codeError}
+            </p>
           ) : null}
           <p className="text-xs text-muted-foreground">
             {secondsLeft > 0
@@ -334,7 +343,13 @@ export function WaitlistForm() {
           })}
         </div>
         {errors["role"] ? (
-          <p className="mt-2 text-sm text-destructive">{errors["role"]}</p>
+          <p
+            id="role-error"
+            role="alert"
+            className="mt-2 text-sm text-destructive"
+          >
+            {errors["role"]}
+          </p>
         ) : null}
       </fieldset>
 
@@ -345,6 +360,11 @@ export function WaitlistForm() {
               <Label htmlFor="firstName">First name</Label>
               <Input
                 id="firstName"
+                autoComplete="given-name"
+                aria-invalid={!!errors["firstName"]}
+                aria-describedby={
+                  errors["firstName"] ? "firstName-error" : undefined
+                }
                 value={values.firstName}
                 maxLength={60}
                 onChange={(e) =>
@@ -353,7 +373,11 @@ export function WaitlistForm() {
                 placeholder="Jordan"
               />
               {errors["firstName"] ? (
-                <p className="text-sm text-destructive">
+                <p
+                  id="firstName-error"
+                  role="alert"
+                  className="text-sm text-destructive"
+                >
                   {errors["firstName"]}
                 </p>
               ) : null}
@@ -363,6 +387,9 @@ export function WaitlistForm() {
               <Input
                 id="email"
                 type="email"
+                autoComplete="email"
+                aria-invalid={!!errors["email"]}
+                aria-describedby={errors["email"] ? "email-error" : undefined}
                 value={values.email}
                 maxLength={255}
                 onChange={(e) =>
@@ -371,7 +398,13 @@ export function WaitlistForm() {
                 placeholder="you@example.com"
               />
               {errors["email"] ? (
-                <p className="text-sm text-destructive">{errors["email"]}</p>
+                <p
+                  id="email-error"
+                  role="alert"
+                  className="text-sm text-destructive"
+                >
+                  {errors["email"]}
+                </p>
               ) : null}
             </div>
             <div className="space-y-2">
@@ -389,7 +422,13 @@ export function WaitlistForm() {
                 onChange={(schools) => setValues((v) => ({ ...v, schools }))}
               />
               {errors["schools"] ? (
-                <p className="text-sm text-destructive">{errors["schools"]}</p>
+                <p
+                  id="schools-error"
+                  role="alert"
+                  className="text-sm text-destructive"
+                >
+                  {errors["schools"]}
+                </p>
               ) : null}
             </div>
             <div className="space-y-2">
@@ -400,7 +439,14 @@ export function WaitlistForm() {
                   setValues((v) => ({ ...v, lookingFor }))
                 }
               >
-                <SelectTrigger id="lookingFor" className="w-full">
+                <SelectTrigger
+                  id="lookingFor"
+                  className="w-full"
+                  aria-invalid={!!errors["lookingFor"]}
+                  aria-describedby={
+                    errors["lookingFor"] ? "lookingFor-error" : undefined
+                  }
+                >
                   <SelectValue placeholder="Select an option" />
                 </SelectTrigger>
                 <SelectContent>
@@ -412,7 +458,11 @@ export function WaitlistForm() {
                 </SelectContent>
               </Select>
               {errors["lookingFor"] ? (
-                <p className="text-sm text-destructive">
+                <p
+                  id="lookingFor-error"
+                  role="alert"
+                  className="text-sm text-destructive"
+                >
                   {errors["lookingFor"]}
                 </p>
               ) : null}
@@ -420,7 +470,9 @@ export function WaitlistForm() {
           </div>
           {botCheck}
           {formError ? (
-            <p className="mt-5 text-sm text-destructive">{formError}</p>
+            <p role="alert" className="mt-5 text-sm text-destructive">
+              {formError}
+            </p>
           ) : null}
           <Button
             type="submit"
@@ -431,6 +483,18 @@ export function WaitlistForm() {
             {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             Sign up
           </Button>
+          <p className="mt-4 text-xs text-muted-foreground">
+            By signing up, you agree to our{" "}
+            <Link to="/terms" className="underline underline-offset-2">
+              Terms
+            </Link>{" "}
+            and{" "}
+            <Link to="/privacy" className="underline underline-offset-2">
+              Privacy Policy
+            </Link>
+            . We'll email you a verification code and updates about Leasy's
+            launch. You can unsubscribe at any time.
+          </p>
         </>
       ) : null}
     </form>

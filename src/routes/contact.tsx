@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,7 +29,11 @@ function Contact() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
-      <main className="mx-auto max-w-2xl px-5 py-20">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto max-w-2xl px-5 py-20 focus:outline-none"
+      >
         <p className="text-sm font-medium text-primary">Contact</p>
         <h1 className="mt-3 text-4xl sm:text-5xl">
           We'd love to hear from you.
@@ -106,7 +110,9 @@ function ContactForm() {
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-success/15 text-success">
           <CheckCircle2 className="h-7 w-7" />
         </span>
-        <h2 className="mt-5 text-2xl">Message sent!</h2>
+        <h2 className="mt-5 text-2xl" role="status">
+          Message sent!
+        </h2>
         <p className="mt-2 text-muted-foreground">
           Thanks for reaching out. We'll reply to {values.email} soon.
         </p>
@@ -126,20 +132,33 @@ function ContactForm() {
         <Label htmlFor="contact-email">Your email (so we can reply)</Label>
         <Input
           id="contact-email"
+          aria-invalid={!!errors["email"]}
+          aria-describedby={errors["email"] ? "contact-email-error" : undefined}
           type="email"
+          autoComplete="email"
           maxLength={255}
           placeholder="you@example.com"
           value={values.email}
           onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
         />
         {errors["email"] ? (
-          <p className="text-sm text-destructive">{errors["email"]}</p>
+          <p
+            id="contact-email-error"
+            role="alert"
+            className="text-sm text-destructive"
+          >
+            {errors["email"]}
+          </p>
         ) : null}
       </div>
       <div className="space-y-2">
         <Label htmlFor="contact-subject">Subject</Label>
         <Input
           id="contact-subject"
+          aria-invalid={!!errors["subject"]}
+          aria-describedby={
+            errors["subject"] ? "contact-subject-error" : undefined
+          }
           maxLength={150}
           placeholder="What's this about?"
           value={values.subject}
@@ -148,13 +167,23 @@ function ContactForm() {
           }
         />
         {errors["subject"] ? (
-          <p className="text-sm text-destructive">{errors["subject"]}</p>
+          <p
+            id="contact-subject-error"
+            role="alert"
+            className="text-sm text-destructive"
+          >
+            {errors["subject"]}
+          </p>
         ) : null}
       </div>
       <div className="space-y-2">
         <Label htmlFor="contact-message">Message</Label>
         <Textarea
           id="contact-message"
+          aria-invalid={!!errors["message"]}
+          aria-describedby={
+            errors["message"] ? "contact-message-error" : undefined
+          }
           rows={6}
           maxLength={5000}
           placeholder="Write your message here"
@@ -164,19 +193,34 @@ function ContactForm() {
           }
         />
         {errors["message"] ? (
-          <p className="text-sm text-destructive">{errors["message"]}</p>
+          <p
+            id="contact-message-error"
+            role="alert"
+            className="text-sm text-destructive"
+          >
+            {errors["message"]}
+          </p>
         ) : null}
       </div>
       {siteKey ? (
         <Turnstile key={round} siteKey={siteKey} onToken={setToken} />
       ) : null}
       {formError ? (
-        <p className="text-sm text-destructive">{formError}</p>
+        <p role="alert" className="text-sm text-destructive">
+          {formError}
+        </p>
       ) : null}
       <Button type="submit" size="lg" disabled={sending}>
         {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
         Send message
       </Button>
+      <p className="text-xs text-muted-foreground">
+        We use your email only to reply to you. See our{" "}
+        <Link to="/privacy" className="underline underline-offset-2">
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </form>
   );
 }
