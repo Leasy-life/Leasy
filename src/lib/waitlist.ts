@@ -11,7 +11,14 @@ export const ROLE_LABELS: Record<Role, string> = {
 };
 
 export const LOOKING_FOR_BY_ROLE: Record<Role, readonly string[]> = {
-  student: ["Sublease", "New Roommate", "Next Year's Place"],
+  student: [
+    "Find a single room",
+    "Find an apartment (with group or solo)",
+    "Find a house (with group or solo)",
+    "Sublease for summer",
+    "Lease takeover for remainder of term",
+    "Find a roommate",
+  ],
   landlord: [
     "Find a tenant for a room",
     "Find a tenant for a sublease",
