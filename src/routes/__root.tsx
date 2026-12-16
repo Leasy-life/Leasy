@@ -11,6 +11,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import fontCss from "@fontsource-variable/plus-jakarta-sans/index.css?url";
+import leafletCss from "leaflet/dist/leaflet.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PreviewGate } from "../components/PreviewGate";
 
@@ -80,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Leasy" },
-      { name: "description", content: "Verified college subleases and leases without the Facebook chaos." },
+      { name: "description", content: "College subleases and leases without the Facebook chaos." },
       { name: "author", content: "Leasy" },
       { property: "og:title", content: "Leasy" },
       { property: "og:description", content: "College subleases and leases without the Facebook chaos." },
@@ -88,17 +90,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
-      },
+      // Fonts and map styles are bundled with the site, so visiting Leasy
+      // doesn't send your IP address to Google Fonts or unpkg.
+      { rel: "stylesheet", href: fontCss },
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "stylesheet", href: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" },
+      { rel: "stylesheet", href: leafletCss },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
 

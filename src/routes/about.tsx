@@ -39,7 +39,11 @@ function About() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
-      <main className="mx-auto max-w-3xl px-5 py-20">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto max-w-3xl px-5 py-20 focus:outline-none"
+      >
         <p className="text-sm font-medium text-primary">About Leasy</p>
         <h1 className="mt-3 text-4xl sm:text-5xl">
           Off-campus housing without the guesswork.
@@ -53,9 +57,9 @@ function About() {
         </p>
         <p className="mt-4 text-lg text-muted-foreground">
           We're building Leasy around three ideas: keep it simple, keep it
-          transparent, and hold everyone accountable. Posters are verified,
-          every step has a clear timeline, and you can see where your
-          application stands.
+          transparent, and hold everyone accountable. Posters will be verified,
+          every step will have a clear timeline, and you'll be able to see where
+          your application stands.
         </p>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2">

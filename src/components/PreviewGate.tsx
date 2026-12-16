@@ -4,7 +4,14 @@ import { Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { isPreviewUnlocked } from "@/lib/waitlist";
 
-const PUBLIC_PATHS = new Set(["/", "/about", "/contact"]);
+const PUBLIC_PATHS = new Set([
+  "/",
+  "/about",
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/accessibility",
+]);
 
 // The app preview (browse, chat, and so on) opens only after someone signs up
 // for the waitlist in this browser. Public pages are always shown.
@@ -18,7 +25,23 @@ export function PreviewGate({ children }: { children: ReactNode }) {
     setUnlocked(isPreviewUnlocked());
   }, [pathname]);
 
-  if (isPublic || unlocked) return <>{children}</>;
+  if (isPublic) return <>{children}</>;
+  if (unlocked)
+    return (
+      <>
+        <p
+          role="note"
+          className="border-b border-warning/60 bg-warning/15 px-5 py-2 text-center text-xs text-foreground"
+        >
+          Preview only: listings, people, photos, and badges here are samples,
+          not real rentals.{" "}
+          <Link to="/terms" className="underline underline-offset-2">
+            Learn more
+          </Link>
+        </p>
+        {children}
+      </>
+    );
   if (unlocked === null) return <div className="min-h-screen bg-background" />;
 
   return (
