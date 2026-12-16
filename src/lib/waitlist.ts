@@ -37,9 +37,13 @@ export const waitlistSchema = z
       .trim()
       .max(255, { message: "That email is too long" })
       .email({ message: "Enter a valid email address" }),
-    university: z.string().refine((v) => ALL_SCHOOLS.includes(v), {
-      message: "Pick a school from the list",
-    }),
+    schools: z
+      .array(z.string())
+      .min(1, { message: "Pick a school from the list" })
+      .max(10, { message: "Pick up to 10 schools" })
+      .refine((list) => list.every((s) => ALL_SCHOOLS.includes(s)), {
+        message: "Pick schools from the list",
+      }),
     lookingFor: z.string().refine((v) => ALL_LOOKING_FOR.has(v), {
       message: "Pick what you're after",
     }),
@@ -52,6 +56,13 @@ export const waitlistSchema = z
         message: "Use your school email (must end in .edu)",
       });
     }
+    if (v.role === "student" && v.schools.length > 1) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["schools"],
+        message: "Pick just your school",
+      });
+    }
     if (!LOOKING_FOR_BY_ROLE[v.role].includes(v.lookingFor)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
@@ -60,6 +71,10 @@ export const waitlistSchema = z
       });
     }
   });
+
+// Landlords and others can pick several schools; they are saved in the one
+// `university` column, separated by "; ".
+export const SCHOOL_SEPARATOR = "; ";
 
 export type WaitlistInput = z.infer<typeof waitlistSchema>;
 

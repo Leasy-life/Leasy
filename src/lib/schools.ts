@@ -98,7 +98,7 @@ const CA_PRIVATE = [
 // Well-known colleges outside California, roughly by national ranking.
 const US_TOP = [
   "Princeton University",
-  "MIT",
+  "Massachusetts Institute of Technology",
   "Harvard University",
   "Yale University",
   "University of Pennsylvania",
@@ -262,3 +262,128 @@ export const SCHOOL_GROUPS: readonly SchoolGroup[] = [
 export const ALL_SCHOOLS: readonly string[] = SCHOOL_GROUPS.flatMap(
   (g) => g.schools,
 );
+
+// Short names people type, so "UCR" or "SDSU" finds the right school.
+const ALIASES: Record<string, string[]> = {
+  "UC Berkeley": ["UCB", "Cal", "Berkeley"],
+  "UC Davis": ["UCD"],
+  "UC Irvine": ["UCI"],
+  UCLA: ["UC Los Angeles"],
+  "UC Merced": ["UCM"],
+  "UC Riverside": ["UCR"],
+  "UC San Diego": ["UCSD"],
+  "UC San Francisco": ["UCSF"],
+  "UC Santa Barbara": ["UCSB"],
+  "UC Santa Cruz": ["UCSC"],
+  "Cal Poly Humboldt": ["Humboldt", "CPH"],
+  "Cal Poly Pomona": ["CPP"],
+  "Cal Poly San Luis Obispo": ["SLO", "Cal Poly", "CPSLO"],
+  "Cal State Bakersfield": ["CSUB"],
+  "Cal State Channel Islands": ["CSUCI"],
+  "Cal State Dominguez Hills": ["CSUDH"],
+  "Cal State East Bay": ["CSUEB"],
+  "Cal State Fullerton": ["CSUF"],
+  "Cal State LA": ["CSULA"],
+  "Cal State Long Beach": ["CSULB", "Long Beach State", "LBSU"],
+  "Cal State Monterey Bay": ["CSUMB"],
+  "Cal State Northridge": ["CSUN"],
+  "Cal State San Bernardino": ["CSUSB"],
+  "Cal State San Marcos": ["CSUSM"],
+  "Cal State Stanislaus": ["Stan State"],
+  "Chico State": ["CSUC", "Cal State Chico"],
+  "Fresno State": ["CSU Fresno"],
+  "Sacramento State": ["Sac State", "CSUS"],
+  "San Diego State University": ["SDSU"],
+  "San Francisco State University": ["SFSU", "SF State"],
+  "San José State University": ["SJSU", "San Jose State"],
+  "Sonoma State University": ["SSU"],
+  "University of Southern California (USC)": ["USC"],
+  "Loyola Marymount University": ["LMU"],
+  "California Baptist University": ["CBU"],
+  "Azusa Pacific University": ["APU"],
+  "Point Loma Nazarene University": ["PLNU"],
+  "Massachusetts Institute of Technology": ["MIT"],
+  "UNC Chapel Hill": ["UNC"],
+  "University of Texas at Austin": ["UT Austin"],
+  "New York University": ["NYU"],
+  "Georgia Tech": ["GT"],
+  "Washington University in St. Louis": ["WashU"],
+  "University of Washington": ["UW"],
+  "Boston University": ["BU"],
+  "Ohio State University": ["OSU"],
+  "Penn State": ["PSU"],
+  "Texas A&M University": ["TAMU"],
+  "Arizona State University": ["ASU"],
+  "University of Central Florida": ["UCF"],
+  "University of South Florida": ["USF"],
+  "Louisiana State University": ["LSU"],
+  "Brigham Young University": ["BYU"],
+  "University of Nevada, Las Vegas": ["UNLV"],
+  "University of Nevada, Reno": ["UNR"],
+  "George Washington University": ["GWU"],
+  "Rensselaer Polytechnic Institute": ["RPI"],
+  "Rochester Institute of Technology": ["RIT"],
+  "Worcester Polytechnic Institute": ["WPI"],
+  "Virginia Commonwealth University": ["VCU"],
+  "James Madison University": ["JMU"],
+  "Florida International University": ["FIU"],
+  "Southern Methodist University": ["SMU"],
+  "Texas Christian University": ["TCU"],
+  Caltech: ["California Institute of Technology"],
+};
+
+const FULL_NAMES: [RegExp, string][] = [
+  [/^UC /, "University of California "],
+  [/^Cal State /, "California State University "],
+  [/^Cal Poly /, "California Polytechnic "],
+];
+
+// Extra words the dropdown search matches for a school: short names,
+// spelled-out system names, and initials (e.g. "University of Southern
+// California" also matches "USC").
+export function schoolKeywords(school: string): string[] {
+  const words = [...(ALIASES[school] ?? [])];
+  for (const [pattern, full] of FULL_NAMES) {
+    if (pattern.test(school)) words.push(school.replace(pattern, full));
+  }
+  const initials = school
+    .replace(/\(.*?\)/g, "")
+    .split(/[\s–-]+/)
+    .filter((w) => /^[A-Z]/.test(w))
+    .map((w) => w[0])
+    .join("");
+  // Skip initials when we already list short names (UC Santa Cruz is not "USC").
+  if (initials.length >= 2 && !ALIASES[school]) words.push(initials);
+  return words;
+}
+
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9& ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+// Ranks a school for the dropdown search. Higher is a better match; 0 hides
+// it. Stricter than fuzzy matching, so "SDSU" doesn't match "UC Davis".
+export function scoreSchool(
+  school: string,
+  search: string,
+  keywords: string[] = [],
+): number {
+  const q = norm(search);
+  if (!q) return 1;
+  const name = norm(school);
+  const keys = keywords.map(norm);
+  if (keys.includes(q) || name === q) return 1;
+  if (name.startsWith(q)) return 0.9;
+  const all = [name, ...keys];
+  if (all.some((t) => t.split(" ").some((w) => w.startsWith(q)))) return 0.7;
+  if (all.some((t) => t.includes(q))) return 0.5;
+  const tokens = q.split(" ");
+  const haystack = all.join(" ");
+  if (tokens.every((t) => haystack.includes(t))) return 0.3;
+  return 0;
+}

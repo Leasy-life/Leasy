@@ -50,7 +50,7 @@ export function WaitlistForm() {
     role: "" as Role | "",
     firstName: "",
     email: "",
-    university: "",
+    schools: [] as string[],
     lookingFor: "",
   });
   const [pending, setPending] = useState<{
@@ -165,7 +165,7 @@ export function WaitlistForm() {
         <h3 className="mt-5 text-2xl">You're confirmed!</h3>
         <p className="mt-2 text-muted-foreground">
           {values.role === "student"
-            ? `You're on the list. We'll email you the moment Leasy launches at ${values.university}.`
+            ? `You're on the list. We'll email you the moment Leasy launches at ${values.schools[0]}.`
             : "You're on the list. We'll email you the moment Leasy launches near you."}
         </p>
         <Button asChild size="lg" className="mt-6">
@@ -267,6 +267,8 @@ export function WaitlistForm() {
                   setValues((v) => ({
                     ...v,
                     role: r,
+                    schools:
+                      r === "student" ? v.schools.slice(0, 1) : v.schools,
                     // Options differ by role, so clear a choice that no longer fits.
                     lookingFor: LOOKING_FOR_BY_ROLE[r].includes(v.lookingFor)
                       ? v.lookingFor
@@ -334,20 +336,17 @@ export function WaitlistForm() {
                 {isStudent
                   ? "Your school"
                   : role === "landlord"
-                    ? "Closest school to your place"
-                    : "School you're near"}
+                    ? "Schools near your property"
+                    : "Schools near you"}
               </Label>
               <SchoolPicker
                 id="university"
-                value={values.university}
-                onChange={(university) =>
-                  setValues((v) => ({ ...v, university }))
-                }
+                multiple={!isStudent}
+                value={values.schools}
+                onChange={(schools) => setValues((v) => ({ ...v, schools }))}
               />
-              {errors["university"] ? (
-                <p className="text-sm text-destructive">
-                  {errors["university"]}
-                </p>
+              {errors["schools"] ? (
+                <p className="text-sm text-destructive">{errors["schools"]}</p>
               ) : null}
             </div>
             <div className="space-y-2">
