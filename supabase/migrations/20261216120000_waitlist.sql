@@ -19,3 +19,6 @@ create table if not exists public.waitlist (
 
 alter table public.waitlist enable row level security;
 revoke all on table public.waitlist from anon, authenticated;
+-- Newer Supabase projects do not grant table access to the server role
+-- automatically, so grant it explicitly.
+grant select, insert, update on table public.waitlist to service_role;
