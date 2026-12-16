@@ -2,8 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import leasyWordmark from "@/assets/leasy-wordmark.png";
 
-export const CONTACT_EMAIL = "sameer.e@leasy.life";
-
 // Header and footer shared by the public pages (home, about, contact).
 export function SiteHeader() {
   return (
