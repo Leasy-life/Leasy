@@ -30,8 +30,13 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
 }
 
 function createSupabaseAdminClient() {
-  const SUPABASE_URL = process.env['SUPABASE_URL'];
-  const SUPABASE_SERVICE_ROLE_KEY = process.env['SUPABASE_SERVICE_ROLE_KEY'];
+  // Accept common paste mistakes: spaces, a trailing slash, or the API path
+  // (".../rest/v1/") copied along with the project URL.
+  const SUPABASE_URL = process.env['SUPABASE_URL']
+    ?.trim()
+    .replace(/\/+$/, '')
+    .replace(/\/rest\/v1$/, '');
+  const SUPABASE_SERVICE_ROLE_KEY = process.env['SUPABASE_SERVICE_ROLE_KEY']?.trim();
 
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     const missing = [
