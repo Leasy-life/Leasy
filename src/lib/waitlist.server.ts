@@ -2,7 +2,7 @@
 // verification code through Resend. Never import this from browser code; use
 // the server functions in waitlist.functions.ts instead.
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { CODE_TTL_MS, type WaitlistInput } from "./waitlist";
+import { CODE_TTL_MS, SCHOOL_SEPARATOR, type WaitlistInput } from "./waitlist";
 
 const RESEND_COOLDOWN_MS = 60 * 1000;
 const MAX_ATTEMPTS = 5;
@@ -135,7 +135,8 @@ export async function requestWaitlistCode(
       {
         email,
         first_name: input.firstName.trim(),
-        university: input.university,
+        role: input.role,
+        university: input.schools.join(SCHOOL_SEPARATOR),
         looking_for: input.lookingFor,
         code_hash: await hashCode(email, code),
         code_expires_at: new Date(expiresAt).toISOString(),

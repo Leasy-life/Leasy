@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as BrowseRouteImport } from './routes/browse'
 import { Route as ChatRouteImport } from './routes/chat'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GroupRouteImport } from './routes/group'
 import { Route as InquiriesRouteImport } from './routes/inquiries'
 import { Route as PostRouteImport } from './routes/post'
@@ -19,6 +21,11 @@ import { Route as PostRouteImport } from './routes/post'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BrowseRoute = BrowseRouteImport.update({
@@ -29,6 +36,11 @@ const BrowseRoute = BrowseRouteImport.update({
 const ChatRoute = ChatRouteImport.update({
   id: '/chat',
   path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GroupRoute = GroupRouteImport.update({
@@ -49,16 +61,20 @@ const PostRoute = PostRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/browse': typeof BrowseRoute
   '/chat': typeof ChatRoute
+  '/contact': typeof ContactRoute
   '/group': typeof GroupRoute
   '/inquiries': typeof InquiriesRoute
   '/post': typeof PostRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/browse': typeof BrowseRoute
   '/chat': typeof ChatRoute
+  '/contact': typeof ContactRoute
   '/group': typeof GroupRoute
   '/inquiries': typeof InquiriesRoute
   '/post': typeof PostRoute
@@ -66,24 +82,53 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/browse': typeof BrowseRoute
   '/chat': typeof ChatRoute
+  '/contact': typeof ContactRoute
   '/group': typeof GroupRoute
   '/inquiries': typeof InquiriesRoute
   '/post': typeof PostRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/browse' | '/chat' | '/group' | '/inquiries' | '/post'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/browse'
+    | '/chat'
+    | '/contact'
+    | '/group'
+    | '/inquiries'
+    | '/post'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/browse' | '/chat' | '/group' | '/inquiries' | '/post'
-  id: '__root__' | '/' | '/browse' | '/chat' | '/group' | '/inquiries' | '/post'
+  to:
+    | '/'
+    | '/about'
+    | '/browse'
+    | '/chat'
+    | '/contact'
+    | '/group'
+    | '/inquiries'
+    | '/post'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/browse'
+    | '/chat'
+    | '/contact'
+    | '/group'
+    | '/inquiries'
+    | '/post'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   BrowseRoute: typeof BrowseRoute
   ChatRoute: typeof ChatRoute
+  ContactRoute: typeof ContactRoute
   GroupRoute: typeof GroupRoute
   InquiriesRoute: typeof InquiriesRoute
   PostRoute: typeof PostRoute
@@ -98,6 +143,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/browse': {
       id: '/browse'
       path: '/browse'
@@ -110,6 +162,13 @@ declare module '@tanstack/react-router' {
       path: '/chat'
       fullPath: '/chat'
       preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/group': {
@@ -138,8 +197,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   BrowseRoute: BrowseRoute,
   ChatRoute: ChatRoute,
+  ContactRoute: ContactRoute,
   GroupRoute: GroupRoute,
   InquiriesRoute: InquiriesRoute,
   PostRoute: PostRoute,

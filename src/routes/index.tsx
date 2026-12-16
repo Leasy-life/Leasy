@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   CalendarCheck,
   Clock,
@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WaitlistForm } from "@/components/landing/WaitlistForm";
+import { SiteFooter, SiteHeader } from "@/components/landing/SiteChrome";
 import leasyWordmark from "@/assets/leasy-wordmark.png";
 
 export const Route = createFileRoute("/")({
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Leasy verifies student posters, keeps a 48-hour response clock, and lets you tour and search with friends. Join the waitlist with your school email.",
+          "Leasy verifies student posters, keeps a 48-hour response clock, and lets you tour and search with friends. Join the waitlist to preview the app.",
       },
       { property: "og:title", content: "Leasy — Student Housing Made Easier" },
       {
@@ -38,7 +39,7 @@ const PROBLEMS = [
   "Inconsistent responses",
   "Delayed Results",
   "Vague Information and Possible Scams",
-  "Not knowing who else is competing with you",
+  "Hidden competition",
 ];
 
 const FEATURES = [
@@ -74,36 +75,10 @@ const FEATURES = [
   },
 ];
 
-const QUOTES = [
-  { quote: "Have you checked Leasy yet?", who: "Marcus, UCR 2025" },
-  {
-    quote: "My landlord actually responded within 48 hours. Game changer.",
-    who: "Jessica, UCR 2025",
-  },
-  { quote: "Finding roommates with my friends on Leasy made it so easy.", who: "Alex, UCR 2025" },
-];
-
 function Landing() {
   return (
     <div className="min-h-screen scroll-smooth bg-background text-foreground">
-      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
-          <Link to="/" className="flex min-w-0 items-center gap-2">
-            <img src={leasyWordmark} alt="Leasy" className="h-8 w-auto" />
-          </Link>
-          <div className="flex shrink-0 items-center gap-2">
-            <Link
-              to="/browse"
-              className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:block"
-            >
-              Preview the app
-            </Link>
-            <Button asChild size="sm">
-              <a href="#waitlist">Join Waitlist</a>
-            </Button>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         {/* Hero */}
@@ -113,19 +88,28 @@ function Landing() {
             <span className="mx-auto rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
               Early access for the first 100 students
             </span>
-            <img src={leasyWordmark} alt="Leasy" className="mx-auto mt-8 h-auto w-48 sm:w-64" />
-<h1 className="mt-6 whitespace-nowrap text-3xl leading-tight sm:text-4xl md:text-5xl">
+            <img
+              src={leasyWordmark}
+              alt="Leasy"
+              className="mx-auto mt-8 h-auto w-48 sm:w-64"
+            />
+            <h1 className="mt-6 whitespace-nowrap text-3xl leading-tight sm:text-4xl md:text-5xl">
               Housing Is Hard, We Make It Leasy
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
-              Find your next place in days, not months. Leasy connects you with verified roommates and
-              sublets that actually respond.
+              Find your next place in days, not months. Leasy connects you with
+              verified roommates and sublets that actually respond.
             </p>
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <Button asChild size="lg" className="w-full sm:w-auto">
-                <a href="#waitlist">Join the Waitlist</a>
+                <a href="#waitlist">Sign up to preview the app</a>
               </Button>
-              <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="w-full sm:w-auto"
+              >
                 <a href="#how-it-works">See how it works</a>
               </Button>
             </div>
@@ -136,10 +120,12 @@ function Landing() {
         <section className="border-y border-border bg-surface">
           <div className="mx-auto grid max-w-5xl gap-8 px-5 py-20 md:grid-cols-2">
             <div>
-              <h2 className="text-3xl sm:text-4xl">The student housing search is broken.</h2>
+              <h2 className="text-3xl sm:text-4xl">
+                The student housing search is broken.
+              </h2>
               <p className="mt-4 text-muted-foreground">
-                You spend weeks refreshing group chats and hoping someone replies. Here's what you're
-                actually dealing with.
+                You spend weeks refreshing group chats and hoping someone
+                replies. Here's what you're actually dealing with.
               </p>
             </div>
             <ol className="space-y-3">
@@ -162,7 +148,9 @@ function Landing() {
         <section id="how-it-works" className="mx-auto max-w-6xl px-5 py-20">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-medium text-primary">How Leasy works</p>
-            <h2 className="mt-3 text-3xl sm:text-4xl">A clearer way to find student housing</h2>
+            <h2 className="mt-3 text-3xl sm:text-4xl">
+              A clearer way to find student housing
+            </h2>
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(({ icon: Icon, title, body }) => (
@@ -193,10 +181,16 @@ function Landing() {
         </section>
 
         {/* Waitlist */}
-        <section id="waitlist" className="mx-auto max-w-3xl scroll-mt-20 px-5 py-20">
-          <h2 className="text-3xl sm:text-4xl">Ready to find your next place?</h2>
+        <section
+          id="waitlist"
+          className="mx-auto max-w-3xl scroll-mt-20 px-5 py-20"
+        >
+          <h2 className="text-3xl sm:text-4xl">
+            Sign up to preview the app and see the future of student housing.
+          </h2>
           <p className="mt-3 text-muted-foreground">
-            Sign up with your school email to join the waitlist.
+            Students, landlords, and anyone renting near campus are welcome.
+            Join the waitlist and you'll get instant access to the app preview.
           </p>
           <div className="mt-8">
             <WaitlistForm />
@@ -204,29 +198,7 @@ function Landing() {
         </section>
       </main>
 
-      <footer className="border-t border-border bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-14">
-          <div className="grid gap-4 sm:grid-cols-3">
-            {QUOTES.map(({ quote, who }) => (
-              <blockquote key={who} className="rounded-2xl border border-border bg-card p-5 text-sm">
-                <p className="text-foreground">"{quote}"</p>
-                <footer className="mt-3 text-xs text-muted-foreground">— {who}</footer>
-              </blockquote>
-            ))}
-          </div>
-          <div className="mt-10 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex sm:justify-between">
-            <p className="min-w-0">© {new Date().getFullYear()} Leasy. Built by students.</p>
-            <div className="flex shrink-0 items-center gap-4">
-              <Link to="/browse" className="hover:text-foreground">
-                Preview
-              </Link>
-              <a href="mailto:hello@leasyhousing.app" className="hover:text-foreground">
-                hello@leasyhousing.app
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
