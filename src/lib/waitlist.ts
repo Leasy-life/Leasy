@@ -25,23 +25,3 @@ export const waitlistSchema = z.object({
 export type WaitlistInput = z.infer<typeof waitlistSchema>;
 
 export const CODE_TTL_MS = 10 * 60 * 1000;
-
-export type PendingCode = { code: string; expiresAt: number; email: string };
-
-export function makeCode(): string {
-  return String(Math.floor(100000 + Math.random() * 900000));
-}
-
-const STORAGE_KEY = "leasy.waitlist.confirmed";
-
-export function saveConfirmed(entry: WaitlistInput) {
-  if (typeof window === "undefined") return;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    const list: WaitlistInput[] = raw ? JSON.parse(raw) : [];
-    const next = [...list.filter((e) => e.email !== entry.email), entry];
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-  } catch {
-    /* storage unavailable */
-  }
-}

@@ -10,16 +10,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  CODE_TTL_MS,
-  LOOKING_FOR,
-  UNIVERSITIES,
-  makeCode,
-  saveConfirmed,
-  waitlistSchema,
-  type PendingCode,
-  type WaitlistInput,
-} from "@/lib/waitlist";
+import { LOOKING_FOR, UNIVERSITIES, waitlistSchema, type WaitlistInput } from "@/lib/waitlist";
+import { requestWaitlistCodeFn, verifyWaitlistCodeFn } from "@/lib/waitlist.functions";
 
 type Step = "form" | "verify" | "done";
 
@@ -33,9 +25,12 @@ export function WaitlistForm() {
     university: "",
     lookingFor: "",
   });
-  const [pending, setPending] = useState<PendingCode | null>(null);
+  const [pending, setPending] = useState<{ email: string; expiresAt: number } | null>(null);
   const [code, setCode] = useState("");
   const [codeError, setCodeError] = useState("");
+  const [formError, setFormError] = useState("");
+  const [verifying, setVerifying] = useState(false);
+  const [resending, setResending] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -49,16 +44,26 @@ export function WaitlistForm() {
     };
   }, [pending]);
 
-  function issueCode(email: string) {
-    const next: PendingCode = { code: makeCode(), expiresAt: Date.now() + CODE_TTL_MS, email };
-    setPending(next);
-    setCode("");
-    setCodeError("");
-    // Demo delivery: the code is logged until email sending is connected.
-    console.info(`[Leasy] verification code for ${email}: ${next.code}`);
+  // Saves the signup and emails a code. Returns an error message, or null on success.
+  async function sendCode(input: WaitlistInput): Promise<string | null> {
+    try {
+      const result = await requestWaitlistCodeFn({ data: input });
+      if (!result.ok) return result.error;
+      if (result.alreadyConfirmed) {
+        setStep("done");
+        return null;
+      }
+      setPending({ email: input.email, expiresAt: result.expiresAt });
+      setCode("");
+      setCodeError("");
+      setStep("verify");
+      return null;
+    } catch {
+      return "We couldn't send your code right now. Please try again in a few minutes.";
+    }
   }
 
-  function handleSubmit(event: React.FormEvent) {
+  async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     const parsed = waitlistSchema.safeParse(values);
     if (!parsed.success) {
@@ -68,27 +73,46 @@ export function WaitlistForm() {
       return;
     }
     setErrors({});
+    setFormError("");
     setSubmitting(true);
-    setTimeout(() => {
-      issueCode(parsed.data.email);
-      setSubmitting(false);
-      setStep("verify");
-    }, 500);
+    const error = await sendCode(parsed.data);
+    setSubmitting(false);
+    if (error) setFormError(error);
   }
 
-  function handleVerify(event: React.FormEvent) {
+  async function handleResend() {
+    const parsed = waitlistSchema.safeParse(values);
+    if (!parsed.success) {
+      setStep("form");
+      return;
+    }
+    setResending(true);
+    const error = await sendCode(parsed.data);
+    setResending(false);
+    setCodeError(error ?? "");
+  }
+
+  async function handleVerify(event: React.FormEvent) {
     event.preventDefault();
     if (!pending) return;
     if (Date.now() > pending.expiresAt) {
       setCodeError("That code expired. Send a new one.");
       return;
     }
-    if (code.trim() !== pending.code) {
-      setCodeError("That code doesn't match. Check your email and try again.");
+    if (!/^\d{6}$/.test(code.trim())) {
+      setCodeError("Enter the 6-digit code from your email.");
       return;
     }
-    saveConfirmed(waitlistSchema.parse(values) as WaitlistInput);
-    setStep("done");
+    setVerifying(true);
+    try {
+      const result = await verifyWaitlistCodeFn({ data: { email: pending.email, code: code.trim() } });
+      if (result.ok) setStep("done");
+      else setCodeError(result.error);
+    } catch {
+      setCodeError("Something went wrong. Please try again.");
+    } finally {
+      setVerifying(false);
+    }
   }
 
   if (step === "done") {
@@ -135,10 +159,12 @@ export function WaitlistForm() {
           </p>
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button type="submit" size="lg" className="flex-1">
+          <Button type="submit" size="lg" className="flex-1" disabled={verifying}>
+            {verifying ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             Confirm my spot
           </Button>
-          <Button type="button" variant="outline" size="lg" onClick={() => issueCode(values.email)}>
+          <Button type="button" variant="outline" size="lg" onClick={handleResend} disabled={resending}>
+            {resending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             Resend code
           </Button>
         </div>
@@ -218,6 +244,7 @@ export function WaitlistForm() {
           {errors['lookingFor'] ? <p className="text-sm text-destructive">{errors['lookingFor']}</p> : null}
         </div>
       </div>
+      {formError ? <p className="mt-5 text-sm text-destructive">{formError}</p> : null}
       <Button type="submit" size="lg" className="mt-6 w-full sm:w-auto" disabled={submitting}>
         {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
         Sign up
