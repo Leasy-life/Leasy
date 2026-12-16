@@ -6,8 +6,15 @@ import { supabase } from './client'
 // the browser never attaches the bearer token to serverFn RPCs.
 export const attachSupabaseAuth = createMiddleware({ type: 'function' }).client(
   async ({ next }) => {
-    const { data } = await supabase.auth.getSession()
-    const token = data.session?.access_token
+    // Public pages (like the waitlist) must keep working even if the browser
+    // build has no Supabase settings, so a missing client means "no token".
+    let token: string | undefined
+    try {
+      const { data } = await supabase.auth.getSession()
+      token = data.session?.access_token
+    } catch (error) {
+      console.warn('[Supabase] No session attached to server call:', error)
+    }
     return next({
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     })
