@@ -3,6 +3,7 @@
 // the server functions in waitlist.functions.ts instead.
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { CODE_TTL_MS, SCHOOL_SEPARATOR, type WaitlistInput } from "./waitlist";
+import { renderCodeEmail } from "./waitlist-email";
 
 const RESEND_COOLDOWN_MS = 60 * 1000;
 const MAX_ATTEMPTS = 5;
@@ -68,8 +69,12 @@ async function sendCodeEmail(to: string, firstName: string, code: string) {
   const apiKey = process.env["RESEND_API_KEY"];
   if (!apiKey) throw new Error("Missing RESEND_API_KEY");
   const from = process.env["WAITLIST_FROM_EMAIL"] || "Leasy <hello@leasy.life>";
-  const minutes = Math.round(CODE_TTL_MS / 60000);
-  const safeName = firstName.replace(/[<>&"]/g, "");
+  const email = renderCodeEmail({
+    firstName,
+    code,
+    minutes: Math.round(CODE_TTL_MS / 60000),
+    siteUrl: process.env["SITE_URL"],
+  });
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -80,9 +85,9 @@ async function sendCodeEmail(to: string, firstName: string, code: string) {
     body: JSON.stringify({
       from,
       to: [to],
-      subject: `Your Leasy code: ${code}`,
-      text: `Hi ${safeName},\n\nYour Leasy verification code is ${code}. It expires in ${minutes} minutes.\n\nIf you didn't sign up for the Leasy waitlist, you can ignore this email.\n`,
-      html: `<p>Hi ${safeName},</p><p>Your Leasy verification code is:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>It expires in ${minutes} minutes.</p><p style="color:#666">If you didn't sign up for the Leasy waitlist, you can ignore this email.</p>`,
+      subject: email.subject,
+      text: email.text,
+      html: email.html,
     }),
   });
   if (!res.ok) {
