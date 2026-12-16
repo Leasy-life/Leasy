@@ -2,5 +2,8 @@
 // generated .output/server/wrangler.json, so only put stable settings here.
 // "name" must match the Worker name in the Cloudflare dashboard.
 {
-  "name": "leasy"
+  "name": "leasy",
+  // Needed so Cloudflare can build test previews of pull requests
+  // (it runs `wrangler preview` for non-main branches).
+  "previews": {}
 }

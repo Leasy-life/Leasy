@@ -5,7 +5,7 @@ import { z } from "zod";
 import { waitlistSchema } from "./waitlist";
 
 export const requestWaitlistCodeFn = createServerFn({ method: "POST" })
-  .inputValidator(waitlistSchema)
+  .validator(waitlistSchema)
   .handler(async ({ data }) => {
     const { requestWaitlistCode } = await import("./waitlist.server");
     return requestWaitlistCode(data);
@@ -17,7 +17,7 @@ const verifySchema = z.object({
 });
 
 export const verifyWaitlistCodeFn = createServerFn({ method: "POST" })
-  .inputValidator(verifySchema)
+  .validator(verifySchema)
   .handler(async ({ data }) => {
     const { verifyWaitlistCode } = await import("./waitlist.server");
     return verifyWaitlistCode(data.email, data.code);
