@@ -314,9 +314,7 @@ export function WaitlistForm() {
               ) : null}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">
-                {isStudent ? "School email (.edu)" : "Email"}
-              </Label>
+              <Label htmlFor="email">Email</Label>
               <Input
                 id="email"
                 type="email"
@@ -325,7 +323,7 @@ export function WaitlistForm() {
                 onChange={(e) =>
                   setValues((v) => ({ ...v, email: e.target.value }))
                 }
-                placeholder={isStudent ? "you@ucr.edu" : "you@example.com"}
+                placeholder="you@example.com"
               />
               {errors["email"] ? (
                 <p className="text-sm text-destructive">{errors["email"]}</p>

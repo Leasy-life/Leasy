@@ -57,13 +57,8 @@ export const waitlistSchema = z
     }),
   })
   .superRefine((v, ctx) => {
-    if (v.role === "student" && !v.email.toLowerCase().endsWith(".edu")) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ["email"],
-        message: "Use your school email (must end in .edu)",
-      });
-    }
+    // Students can use any email for now: many school inboxes block codes from
+    // our new sending domain. The emailed code still proves the inbox is real.
     if (v.role === "student" && v.schools.length > 1) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
