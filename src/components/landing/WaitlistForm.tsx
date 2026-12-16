@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { CheckCircle2, Loader2, Mail } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import {
+  Building2,
+  CheckCircle2,
+  GraduationCap,
+  Loader2,
+  Mail,
+  UserRound,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,8 +18,27 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { LOOKING_FOR, UNIVERSITIES, waitlistSchema, type WaitlistInput } from "@/lib/waitlist";
-import { requestWaitlistCodeFn, verifyWaitlistCodeFn } from "@/lib/waitlist.functions";
+import {
+  LOOKING_FOR_BY_ROLE,
+  ROLE_LABELS,
+  ROLES,
+  unlockPreview,
+  waitlistSchema,
+  type Role,
+  type WaitlistInput,
+} from "@/lib/waitlist";
+import { cn } from "@/lib/utils";
+import { SchoolPicker } from "./SchoolPicker";
+
+const ROLE_ICONS = {
+  student: GraduationCap,
+  landlord: Building2,
+  other: UserRound,
+} as const;
+import {
+  requestWaitlistCodeFn,
+  verifyWaitlistCodeFn,
+} from "@/lib/waitlist.functions";
 
 type Step = "form" | "verify" | "done";
 
@@ -20,12 +47,16 @@ export function WaitlistForm() {
   const [submitting, setSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [values, setValues] = useState({
+    role: "" as Role | "",
     firstName: "",
     email: "",
     university: "",
     lookingFor: "",
   });
-  const [pending, setPending] = useState<{ email: string; expiresAt: number } | null>(null);
+  const [pending, setPending] = useState<{
+    email: string;
+    expiresAt: number;
+  } | null>(null);
   const [code, setCode] = useState("");
   const [codeError, setCodeError] = useState("");
   const [formError, setFormError] = useState("");
@@ -35,8 +66,15 @@ export function WaitlistForm() {
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
+    if (step === "done") unlockPreview();
+  }, [step]);
+
+  useEffect(() => {
     if (!pending) return;
-    const tick = () => setSecondsLeft(Math.max(0, Math.round((pending.expiresAt - Date.now()) / 1000)));
+    const tick = () =>
+      setSecondsLeft(
+        Math.max(0, Math.round((pending.expiresAt - Date.now()) / 1000)),
+      );
     tick();
     timer.current = setInterval(tick, 1000);
     return () => {
@@ -68,7 +106,8 @@ export function WaitlistForm() {
     const parsed = waitlistSchema.safeParse(values);
     if (!parsed.success) {
       const next: Record<string, string> = {};
-      for (const issue of parsed.error.issues) next[String(issue.path[0])] = issue.message;
+      for (const issue of parsed.error.issues)
+        next[String(issue.path[0])] = issue.message;
       setErrors(next);
       return;
     }
@@ -105,7 +144,9 @@ export function WaitlistForm() {
     }
     setVerifying(true);
     try {
-      const result = await verifyWaitlistCodeFn({ data: { email: pending.email, code: code.trim() } });
+      const result = await verifyWaitlistCodeFn({
+        data: { email: pending.email, code: code.trim() },
+      });
       if (result.ok) setStep("done");
       else setCodeError(result.error);
     } catch {
@@ -123,22 +164,31 @@ export function WaitlistForm() {
         </span>
         <h3 className="mt-5 text-2xl">You're confirmed!</h3>
         <p className="mt-2 text-muted-foreground">
-          You're on the list. We'll email you the moment Leasy launches at {values.university}.
+          {values.role === "student"
+            ? `You're on the list. We'll email you the moment Leasy launches at ${values.university}.`
+            : "You're on the list. We'll email you the moment Leasy launches near you."}
         </p>
+        <Button asChild size="lg" className="mt-6">
+          <Link to="/browse">Preview the app</Link>
+        </Button>
       </div>
     );
   }
 
   if (step === "verify") {
     return (
-      <form onSubmit={handleVerify} className="rounded-3xl border border-border bg-card p-8 shadow-soft">
+      <form
+        onSubmit={handleVerify}
+        className="rounded-3xl border border-border bg-card p-8 shadow-soft"
+      >
         <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary">
           <Mail className="h-7 w-7" />
         </span>
         <h3 className="mt-5 text-2xl">Check your email!</h3>
         <p className="mt-2 text-sm text-muted-foreground">
-          We sent a 6-digit code to <span className="font-medium text-foreground">{values.email}</span>. It
-          expires in 10 minutes.
+          We sent a 6-digit code to{" "}
+          <span className="font-medium text-foreground">{values.email}</span>.
+          It expires in 10 minutes.
         </p>
         <div className="mt-6 space-y-2">
           <Label htmlFor="code">Verification code</Label>
@@ -151,7 +201,9 @@ export function WaitlistForm() {
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
             className="text-center text-lg tracking-[0.4em]"
           />
-          {codeError ? <p className="text-sm text-destructive">{codeError}</p> : null}
+          {codeError ? (
+            <p className="text-sm text-destructive">{codeError}</p>
+          ) : null}
           <p className="text-xs text-muted-foreground">
             {secondsLeft > 0
               ? `Code expires in ${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, "0")}`
@@ -159,11 +211,22 @@ export function WaitlistForm() {
           </p>
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button type="submit" size="lg" className="flex-1" disabled={verifying}>
+          <Button
+            type="submit"
+            size="lg"
+            className="flex-1"
+            disabled={verifying}
+          >
             {verifying ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             Confirm my spot
           </Button>
-          <Button type="button" variant="outline" size="lg" onClick={handleResend} disabled={resending}>
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            onClick={handleResend}
+            disabled={resending}
+          >
             {resending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             Resend code
           </Button>
@@ -179,76 +242,154 @@ export function WaitlistForm() {
     );
   }
 
+  const role = values.role;
+  const isStudent = role === "student";
+
   return (
-    <form onSubmit={handleSubmit} className="rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="space-y-2">
-          <Label htmlFor="firstName">First name</Label>
-          <Input
-            id="firstName"
-            value={values.firstName}
-            maxLength={60}
-            onChange={(e) => setValues((v) => ({ ...v, firstName: e.target.value }))}
-            placeholder="Jordan"
-          />
-          {errors['firstName'] ? <p className="text-sm text-destructive">{errors['firstName']}</p> : null}
+    <form
+      onSubmit={handleSubmit}
+      className="rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8"
+    >
+      <fieldset>
+        <legend className="text-sm font-medium">
+          What best describes you?
+        </legend>
+        <div className="mt-3 grid grid-cols-3 gap-3">
+          {ROLES.map((r) => {
+            const Icon = ROLE_ICONS[r];
+            const selected = role === r;
+            return (
+              <button
+                key={r}
+                type="button"
+                aria-pressed={selected}
+                onClick={() =>
+                  setValues((v) => ({
+                    ...v,
+                    role: r,
+                    // Options differ by role, so clear a choice that no longer fits.
+                    lookingFor: LOOKING_FOR_BY_ROLE[r].includes(v.lookingFor)
+                      ? v.lookingFor
+                      : "",
+                  }))
+                }
+                className={cn(
+                  "flex flex-col items-center gap-2 rounded-2xl border p-4 text-sm font-medium transition-colors",
+                  selected
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "border-border hover:border-primary/40 hover:bg-secondary/50",
+                )}
+              >
+                <Icon className="h-5 w-5" />
+                {ROLE_LABELS[r]}
+              </button>
+            );
+          })}
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="email">School email</Label>
-          <Input
-            id="email"
-            type="email"
-            value={values.email}
-            maxLength={255}
-            onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
-            placeholder="you@ucr.edu"
-          />
-          {errors['email'] ? <p className="text-sm text-destructive">{errors['email']}</p> : null}
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="university">University</Label>
-          <Select
-            value={values.university}
-            onValueChange={(university) => setValues((v) => ({ ...v, university }))}
+        {errors["role"] ? (
+          <p className="mt-2 text-sm text-destructive">{errors["role"]}</p>
+        ) : null}
+      </fieldset>
+
+      {role ? (
+        <>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="firstName">First name</Label>
+              <Input
+                id="firstName"
+                value={values.firstName}
+                maxLength={60}
+                onChange={(e) =>
+                  setValues((v) => ({ ...v, firstName: e.target.value }))
+                }
+                placeholder="Jordan"
+              />
+              {errors["firstName"] ? (
+                <p className="text-sm text-destructive">
+                  {errors["firstName"]}
+                </p>
+              ) : null}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="email">
+                {isStudent ? "School email (.edu)" : "Email"}
+              </Label>
+              <Input
+                id="email"
+                type="email"
+                value={values.email}
+                maxLength={255}
+                onChange={(e) =>
+                  setValues((v) => ({ ...v, email: e.target.value }))
+                }
+                placeholder={isStudent ? "you@ucr.edu" : "you@example.com"}
+              />
+              {errors["email"] ? (
+                <p className="text-sm text-destructive">{errors["email"]}</p>
+              ) : null}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="university">
+                {isStudent
+                  ? "Your school"
+                  : role === "landlord"
+                    ? "Closest school to your place"
+                    : "School you're near"}
+              </Label>
+              <SchoolPicker
+                id="university"
+                value={values.university}
+                onChange={(university) =>
+                  setValues((v) => ({ ...v, university }))
+                }
+              />
+              {errors["university"] ? (
+                <p className="text-sm text-destructive">
+                  {errors["university"]}
+                </p>
+              ) : null}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="lookingFor">What are you looking for?</Label>
+              <Select
+                value={values.lookingFor}
+                onValueChange={(lookingFor) =>
+                  setValues((v) => ({ ...v, lookingFor }))
+                }
+              >
+                <SelectTrigger id="lookingFor" className="w-full">
+                  <SelectValue placeholder="Select an option" />
+                </SelectTrigger>
+                <SelectContent>
+                  {LOOKING_FOR_BY_ROLE[role].map((option) => (
+                    <SelectItem key={option} value={option}>
+                      {option}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {errors["lookingFor"] ? (
+                <p className="text-sm text-destructive">
+                  {errors["lookingFor"]}
+                </p>
+              ) : null}
+            </div>
+          </div>
+          {formError ? (
+            <p className="mt-5 text-sm text-destructive">{formError}</p>
+          ) : null}
+          <Button
+            type="submit"
+            size="lg"
+            className="mt-6 w-full sm:w-auto"
+            disabled={submitting}
           >
-            <SelectTrigger id="university" className="w-full">
-              <SelectValue placeholder="Select your university" />
-            </SelectTrigger>
-            <SelectContent>
-              {UNIVERSITIES.map((u) => (
-                <SelectItem key={u} value={u}>
-                  {u}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {errors['university'] ? <p className="text-sm text-destructive">{errors['university']}</p> : null}
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="lookingFor">What are you looking for?</Label>
-          <Select
-            value={values.lookingFor}
-            onValueChange={(lookingFor) => setValues((v) => ({ ...v, lookingFor }))}
-          >
-            <SelectTrigger id="lookingFor" className="w-full">
-              <SelectValue placeholder="Select an option" />
-            </SelectTrigger>
-            <SelectContent>
-              {LOOKING_FOR.map((option) => (
-                <SelectItem key={option} value={option}>
-                  {option}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {errors['lookingFor'] ? <p className="text-sm text-destructive">{errors['lookingFor']}</p> : null}
-        </div>
-      </div>
-      {formError ? <p className="mt-5 text-sm text-destructive">{formError}</p> : null}
-      <Button type="submit" size="lg" className="mt-6 w-full sm:w-auto" disabled={submitting}>
-        {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-        Sign up
-      </Button>
+            {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+            Sign up
+          </Button>
+        </>
+      ) : null}
     </form>
   );
 }

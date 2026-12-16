@@ -119,6 +119,7 @@ export async function requestWaitlistCode(
       {
         email,
         first_name: input.firstName.trim(),
+        role: input.role,
         university: input.university,
         looking_for: input.lookingFor,
         code_hash: await hashCode(email, code),
