@@ -11,6 +11,13 @@ export const requestWaitlistCodeFn = createServerFn({ method: "POST" })
     return requestWaitlistCode(data);
   });
 
+export const getTurnstileSiteKeyFn = createServerFn({ method: "GET" }).handler(
+  async () => {
+    const { turnstileSiteKey } = await import("./turnstile.server");
+    return { siteKey: turnstileSiteKey() };
+  },
+);
+
 const verifySchema = z.object({
   email: z.string().trim().email().max(255),
   code: z.string().regex(/^\d{6}$/),

@@ -4,6 +4,7 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { CODE_TTL_MS, SCHOOL_SEPARATOR, type WaitlistInput } from "./waitlist";
 import { renderCodeEmail } from "./waitlist-email";
+import { passesTurnstile } from "./turnstile.server";
 
 const RESEND_COOLDOWN_MS = 60 * 1000;
 const MAX_ATTEMPTS = 5;
@@ -117,6 +118,14 @@ export async function requestWaitlistCode(
 ): Promise<RequestCodeResult> {
   const email = normalizeEmail(input.email);
   const now = Date.now();
+
+  if (!(await passesTurnstile(input.turnstileToken))) {
+    return {
+      ok: false,
+      error:
+        "We couldn't confirm you're a real person. Refresh the page and try again.",
+    };
+  }
 
   try {
     const existing = await findRow(email);
