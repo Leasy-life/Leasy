@@ -1,16 +1,33 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   CalendarCheck,
+  Car,
+  Check,
+  ChevronDown,
   Clock,
   Eye,
   MapPin,
   ShieldCheck,
+  Bike,
   Users,
+  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { WaitlistForm } from "@/components/landing/WaitlistForm";
 import { SiteFooter, SiteHeader } from "@/components/landing/SiteChrome";
+import { Reveal, RevealItem } from "@/components/landing/Reveal";
+import { HowItWorks } from "@/components/landing/HowItWorks";
 import leasyWordmark from "@/assets/leasy-wordmark.png";
+import heroPhoto from "@/assets/landing/hero.jpg";
+import groupsPhoto from "@/assets/landing/groups.jpg";
+import fastPhoto from "@/assets/landing/fast.jpg";
+import realPhoto from "@/assets/landing/real.jpg";
+import happeningPhoto from "@/assets/landing/happening.jpg";
+import schedulingPhoto from "@/assets/landing/scheduling.jpg";
+import closePhoto from "@/assets/landing/close.jpg";
+import communityPhoto from "@/assets/landing/community.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,44 +51,91 @@ export const Route = createFileRoute("/")({
   component: Landing,
 });
 
-const PROBLEMS = [
-  "Cluttered Facebook pages and Discord servers",
-  "Inconsistent responses",
-  "Delayed Results",
-  "Vague Information and Possible Scams",
-  "Hidden competition",
+const HIGHLIGHTS = [
+  { icon: Clock, title: "Fast responses", body: "Every step will have a reply window" },
+  { icon: ShieldCheck, title: "Real people", body: "University-email verified posters" },
+  { icon: CalendarCheck, title: "Simple scheduling", body: "Pick a tour time and show up" },
+  { icon: Users, title: "Built for groups", body: "Search with your whole crew" },
 ];
 
-const FEATURES = [
+const PROBLEMS = [
   {
-    icon: Clock,
-    title: "Fast Responses",
-    body: "Each step will have a response window. If a poster doesn't reply in time, the listing is released, so listings stay active.",
+    problem: "Cluttered Facebook pages and Discord servers",
+    fix: "One home for student housing. Leasy will bring sublets, rooms, and roommates into a single searchable place, so you're not scrolling through five servers to find one listing.",
   },
   {
-    icon: ShieldCheck,
-    title: "Real People",
-    body: "Student posters will confirm their university email, so you know you're talking to a real student.",
+    problem: "Inconsistent responses",
+    fix: "Each step will have a response window. If a poster doesn't reply in time, the listing is released, so you're never stuck waiting.",
   },
   {
-    icon: CalendarCheck,
-    title: "Simple Scheduling",
-    body: "Pick from available tour times, confirm, and show up.",
+    problem: "Delayed Results",
+    fix: "Pick from available tour times and confirm in a few taps, instead of days of back-and-forth messages.",
   },
   {
-    icon: Eye,
-    title: "See What's Happening",
-    body: "Follow your application through each stage, from touring to landlord review to a decision.",
+    problem: "Vague Information and Possible Scams",
+    fix: "Student posters will confirm their university email, so you know you're talking to a real student.",
   },
   {
-    icon: Users,
-    title: "Built for Groups",
-    body: "Filter by group size, find places that fit your crew, and coordinate without a dozen group chats.",
+    problem: "Hidden competition",
+    fix: "Follow your application through each stage, from touring to landlord review to a decision, so you always know where you stand.",
+  },
+];
+
+const AUDIENCES = {
+  students: {
+    label: "Students",
+    body: "Find a room, a sublet, or the roommates to fill one, from verified students who reply. Search with your group, book tours in taps, and always know where your application stands.",
+    points: [
+      "Verified student posters and sublets",
+      "Response windows, so listings stay active",
+      "Tour scheduling without the back-and-forth",
+      "Distance from campus by bike, car, or scooter",
+    ],
+  },
+  landlords: {
+    label: "Landlords",
+    body: "List rooms and houses near campus and connect with students who are ready to tour. Clear tour times and response windows will keep things moving.",
+    points: [
+      "Reach students at the schools near your property",
+      "Offer tour times that work for you",
+      "See where each applicant stands",
+      "Free to join the waitlist",
+    ],
+  },
+  others: {
+    label: "Everyone else",
+    body: "Subletting your place, looking for roommates, or helping a student find housing? Join the waitlist and preview the app.",
+    points: [
+      "Post a sublet or a spare room",
+      "Find roommates for a place you have",
+      "Help a student search near campus",
+      "Free to join the waitlist",
+    ],
+  },
+} as const;
+
+type Audience = keyof typeof AUDIENCES;
+
+const FAQS = [
+  {
+    q: "When does Leasy launch?",
+    a: "We're launching soon, with early access for our first 100 students. Join the waitlist and we'll email you when Leasy opens near you.",
   },
   {
-    icon: MapPin,
-    title: "See What's Close",
-    body: "View how far each listing is from campus by bike, car, or scooter. Find housing that fits your lifestyle.",
+    q: "Who can join the waitlist?",
+    a: "Students, landlords, and anyone renting near campus are welcome. You'll get instant access to the app preview after you sign up.",
+  },
+  {
+    q: "How does verification work?",
+    a: "When Leasy launches, student posters will confirm their university email before they post, so you know you're talking to a real student.",
+  },
+  {
+    q: "What happens if a poster doesn't reply?",
+    a: "Each step will have a response window. If a poster doesn't reply in time, the listing is released, so listings stay active.",
+  },
+  {
+    q: "Can I search with my roommates?",
+    a: "Yes. Leasy is being built for groups: you'll be able to filter by group size, find places that fit your crew, and coordinate without a dozen group chats.",
   },
 ];
 
@@ -81,124 +145,562 @@ function Landing() {
       <SiteHeader />
 
       <main id="main" tabIndex={-1} className="focus:outline-none">
-        {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--background),color-mix(in_oklab,var(--secondary)_80%,var(--background)))]" />
-          <div className="mx-auto flex min-h-[calc(100svh-3.75rem)] max-w-4xl flex-col justify-center px-5 py-20 text-center">
-            <span className="mx-auto rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-secondary-foreground">
-              Early access for the first 100 students
-            </span>
-            <img
-              src={leasyWordmark}
-              alt="Leasy"
-              className="mx-auto mt-8 h-auto w-48 sm:w-64"
-            />
-            <h1 className="mt-6 whitespace-nowrap text-3xl leading-tight sm:text-4xl md:text-5xl">
-              Housing Is Hard, We Make It Leasy
-            </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
-              Spend less time chasing replies. Leasy is being built to connect
-              you with verified posters, roommates, and sublets that respond.
-            </p>
-            <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-              <Button asChild size="lg" className="w-full sm:w-auto">
-                <a href="#waitlist">Sign up to preview the app</a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto"
-              >
-                <a href="#how-it-works">See how it works</a>
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        {/* Problem */}
-        <section className="border-y border-border bg-surface">
-          <div className="mx-auto grid max-w-5xl gap-8 px-5 py-20 md:grid-cols-2">
-            <div>
-              <h2 className="text-3xl sm:text-4xl">
-                The student housing search is broken.
-              </h2>
-              <p className="mt-4 text-muted-foreground">
-                You spend weeks refreshing group chats and hoping someone
-                replies. Here's what you're actually dealing with.
-              </p>
-            </div>
-            <ol className="space-y-3">
-              {PROBLEMS.map((problem, i) => (
-                <li
-                  key={problem}
-                  className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4 text-sm"
-                >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/15 text-xs font-semibold text-accent">
-                    {i + 1}
-                  </span>
-                  <span className="min-w-0">{problem}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* Solution */}
-        <section id="how-it-works" className="mx-auto max-w-6xl px-5 py-20">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-medium text-primary">How Leasy works</p>
-            <h2 className="mt-3 text-3xl sm:text-4xl">
-              A clearer way to find student housing
-            </h2>
-          </div>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(({ icon: Icon, title, body }) => (
-              <article
-                key={title}
-                className="group rounded-3xl border border-border bg-card p-6 shadow-soft transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/12 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 text-xl">{title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="border-y border-border bg-[linear-gradient(120deg,color-mix(in_oklab,var(--primary)_12%,var(--background)),color-mix(in_oklab,var(--accent)_10%,var(--background)))]">
-          <div className="mx-auto max-w-3xl px-5 py-20 text-center">
-            <h2 className="text-3xl sm:text-4xl">
-              Join the community now and find your ideal college room.
-            </h2>
-            <p className="mt-4 text-muted-foreground">
-              We're launching soon with early access for our first 100 students.
-            </p>
-          </div>
-        </section>
-
-        {/* Waitlist */}
-        <section
-          id="waitlist"
-          className="mx-auto max-w-3xl scroll-mt-20 px-5 py-20"
-        >
-          <h2 className="text-3xl sm:text-4xl">
-            Sign up to preview the app and see the future of student housing.
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            Students, landlords, and anyone renting near campus are welcome.
-            Join the waitlist and you'll get instant access to the app preview.
-          </p>
-          <div className="mt-8">
-            <WaitlistForm />
-          </div>
-        </section>
+        <Hero />
+        <HighlightStrip />
+        <WhyLeasy />
+        <HowItWorks />
+        <Features />
+        <Community />
+        <WaitlistSection />
+        <Faq />
       </main>
 
       <SiteFooter />
     </div>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="relative overflow-hidden">
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--background),color-mix(in_oklab,var(--secondary)_80%,var(--background)))]" />
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 lg:min-h-[calc(100svh-3.75rem)] lg:grid-cols-[1.1fr_1fr] lg:py-20">
+        <div className="text-center lg:text-left">
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-secondary-foreground">
+            <span className="h-2 w-2 rounded-full bg-primary" />
+            Early access for the first 100 students
+          </span>
+          <h1 className="mt-6 text-4xl font-bold leading-[1.05] sm:text-5xl md:text-6xl">
+            Housing is hard.
+            <br />
+            We make it{" "}
+            <span className="relative inline-block">
+              <img
+                src={leasyWordmark}
+                alt="Leasy"
+                className="relative z-10 inline-block h-[0.95em] w-auto align-[-0.12em]"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-[-0.08em] h-[0.3em] rounded-sm bg-primary/20"
+              />
+            </span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-base text-muted-foreground sm:text-lg lg:mx-0">
+            Spend less time chasing replies. Leasy is being built to connect
+            you with verified posters, roommates, and sublets that respond.
+          </p>
+          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+            <Button asChild size="lg" className="w-full rounded-full sm:w-auto">
+              <a href="#waitlist">Join the waitlist to preview the app</a>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="w-full rounded-full sm:w-auto"
+            >
+              <a href="#how-it-works">See how it works</a>
+            </Button>
+          </div>
+          <p className="mt-6 flex items-center justify-center gap-2 text-sm text-muted-foreground lg:justify-start">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
+            Verified university emails. Real students. Listings that stay
+            active.
+          </p>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-md">
+          <div className="overflow-hidden rounded-t-[12rem] rounded-b-[2rem] border border-border bg-card shadow-lift animate-in fade-in zoom-in-95 duration-1000">
+            <img
+              src={heroPhoto}
+              alt="Three friends holding moving boxes outside their new place"
+              className="aspect-[4/5] w-full object-cover"
+              fetchPriority="high"
+            />
+          </div>
+          <div className="absolute -right-2 top-12 sm:-right-8">
+            <div className="animate-in fade-in slide-in-from-right-6 fill-mode-both delay-500 duration-700">
+              <div className="animate-float flex items-center gap-3 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-lift backdrop-blur">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-success/15 text-success">
+                  <Check className="h-4 w-4" />
+                </span>
+                <span className="text-left">
+                  <span className="block text-sm font-semibold">Tour confirmed</span>
+                  <span className="block text-xs text-muted-foreground">
+                    Saturday, 11:00 AM
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div className="absolute -left-2 bottom-16 sm:-left-10">
+            <div className="animate-in fade-in slide-in-from-left-6 fill-mode-both delay-1000 duration-700">
+              <div className="animate-float-delayed flex items-center gap-3 rounded-2xl border border-border bg-card/95 px-4 py-3 shadow-lift backdrop-blur">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                  M
+                </span>
+                <span className="text-left">
+                  <span className="block text-sm font-semibold">Maya replied</span>
+                  <span className="block text-xs text-muted-foreground">
+                    Verified student poster
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HighlightStrip() {
+  return (
+    <section className="border-y border-border bg-surface">
+      <Reveal className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-5 py-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-border">
+        {HIGHLIGHTS.map(({ icon: Icon, title, body }, i) => (
+          <RevealItem key={title} index={i} className="flex items-start gap-3 lg:px-6">
+            <Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+            <span>
+              <span className="block text-sm font-semibold">{title}</span>
+              <span className="block text-sm text-muted-foreground">{body}</span>
+            </span>
+          </RevealItem>
+        ))}
+      </Reveal>
+    </section>
+  );
+}
+
+function WhyLeasy() {
+  const [open, setOpen] = useState(0);
+  return (
+    <section id="why-leasy" className="scroll-mt-20">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 lg:grid-cols-2">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+            Why Leasy
+          </p>
+          <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl">
+            The student housing search is{" "}
+            <span className="text-destructive">broken.</span>
+          </h2>
+          <p className="mt-4 text-muted-foreground sm:text-lg">
+            You spend weeks refreshing group chats and hoping someone replies.
+            Tap each headache to see how Leasy fixes it.
+          </p>
+        </div>
+        <Reveal as="ol" className="space-y-3">
+          {PROBLEMS.map(({ problem, fix }, i) => {
+            const isOpen = open === i;
+            return (
+              <RevealItem as="li" key={problem} index={i}>
+                <div
+                  className={cn(
+                    "rounded-2xl border bg-card transition-all",
+                    isOpen ? "border-primary/40 shadow-lift" : "border-border shadow-soft hover:border-primary/30",
+                  )}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    aria-expanded={isOpen}
+                    aria-controls={`problem-${i}`}
+                    className="flex w-full items-center gap-4 p-4 text-left sm:p-5"
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-semibold text-accent">
+                      {i + 1}
+                    </span>
+                    <span className="min-w-0 flex-1 font-semibold">{problem}</span>
+                    <ChevronDown
+                      className={cn(
+                        "h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-300",
+                        isOpen && "rotate-180",
+                      )}
+                    />
+                  </button>
+                  <div
+                    id={`problem-${i}`}
+                    className={cn(
+                      "grid transition-all duration-300 ease-out",
+                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="px-4 pb-5 pl-16 text-sm text-muted-foreground sm:px-5 sm:pl-[4.25rem]">
+                        {fix}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </RevealItem>
+            );
+          })}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const MODES = {
+  bike: { icon: Bike, label: "Bike", note: "About 8 minutes by bike" },
+  car: { icon: Car, label: "Car", note: "About 4 minutes by car" },
+  scooter: { icon: Zap, label: "Scooter", note: "About 6 minutes by scooter" },
+} as const;
+
+function Features() {
+  const [mode, setMode] = useState<keyof typeof MODES>("bike");
+  const ModeIcon = MODES[mode].icon;
+
+  return (
+    <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
+      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+        Features
+      </p>
+      <h2 className="mt-3 max-w-2xl text-3xl sm:text-4xl md:text-5xl">
+        Everything the group chat can't do
+      </h2>
+
+      <Reveal className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {/* Built for groups: wide photo card */}
+        <RevealItem index={0} className="md:col-span-2">
+          <article className="group relative flex h-full min-h-[22rem] overflow-hidden rounded-3xl border border-border shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift">
+            <div className="reveal-img absolute inset-0">
+              <img
+                src={groupsPhoto}
+                alt="Students hanging out on a staircase with their phones"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+              />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+            <div className="relative mt-auto p-6 text-white">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/20 backdrop-blur">
+                <Users className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-2xl">Built for Groups</h3>
+              <p className="mt-2 text-sm text-white/85">
+                Filter by group size, find places that fit your crew, and
+                coordinate without a dozen group chats.
+              </p>
+            </div>
+          </article>
+        </RevealItem>
+
+        <RevealItem index={1}>
+          <FeatureCard
+            photo={fastPhoto}
+            alt="Student checking a reply on her phone"
+            icon={Clock}
+            title="Fast Responses"
+            body="Each step will have a response window. If a poster doesn't reply in time, the listing is released, so listings stay active."
+            highlight
+          />
+        </RevealItem>
+
+        <RevealItem index={2}>
+          <FeatureCard
+            photo={realPhoto}
+            alt="Student with a laptop reading a message on her phone"
+            icon={ShieldCheck}
+            title="Real People"
+            body="Student posters will confirm their university email, so you know you're talking to a real student."
+          />
+        </RevealItem>
+
+        <RevealItem index={3}>
+          <FeatureCard
+            photo={happeningPhoto}
+            alt="Three people with moving boxes checking a tablet"
+            icon={Eye}
+            title="See What's Happening"
+            focus="center 25%"
+            body="Follow your application through each stage, from touring to landlord review to a decision."
+          />
+        </RevealItem>
+
+        <RevealItem index={4}>
+          <FeatureCard
+            photo={schedulingPhoto}
+            alt="Friends unpacking moving boxes outside"
+            icon={CalendarCheck}
+            title="Simple Scheduling"
+            focus="center 40%"
+            body="Pick from available tour times, confirm, and show up."
+          />
+        </RevealItem>
+
+        {/* See what's close: wide card with travel-mode toggle */}
+        <RevealItem index={5} className="md:col-span-2">
+          <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift sm:flex-row">
+            <div className="reveal-img relative h-48 shrink-0 overflow-hidden sm:h-auto sm:w-2/5">
+              <img
+                src={closePhoto}
+                alt="Student on her phone outside a campus building"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+              />
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/12 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <MapPin className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-xl">See What's Close</h3>
+              <p className="mt-2 text-sm text-muted-foreground">
+                View how far each listing is from campus by bike, car, or
+                scooter. Find housing that fits your lifestyle.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Travel mode">
+                {(Object.keys(MODES) as (keyof typeof MODES)[]).map((m) => {
+                  const Icon = MODES[m].icon;
+                  return (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setMode(m)}
+                      aria-pressed={mode === m}
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition-colors",
+                        mode === m
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border bg-background hover:border-primary/50",
+                      )}
+                    >
+                      <Icon className="h-4 w-4" />
+                      {MODES[m].label}
+                    </button>
+                  );
+                })}
+              </div>
+              <p
+                key={mode}
+                className="mt-3 flex items-center gap-2 text-sm font-medium text-muted-foreground animate-in fade-in slide-in-from-left-2"
+                aria-live="polite"
+              >
+                <ModeIcon className="h-4 w-4 text-primary" />
+                {MODES[mode].note} (sample listing)
+              </p>
+            </div>
+          </article>
+        </RevealItem>
+      </Reveal>
+    </section>
+  );
+}
+
+function FeatureCard({
+  photo,
+  alt,
+  icon: Icon,
+  title,
+  body,
+  highlight = false,
+  focus = "center",
+}: {
+  focus?: string;
+  photo: string;
+  alt: string;
+  icon: typeof Clock;
+  title: string;
+  body: string;
+  highlight?: boolean;
+}) {
+  return (
+    <article
+      className={cn(
+        "group flex h-full flex-col overflow-hidden rounded-3xl border shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift",
+        highlight
+          ? "border-primary bg-primary text-primary-foreground"
+          : "border-border bg-card hover:border-primary/40",
+      )}
+    >
+      <div className="reveal-img relative h-40 overflow-hidden">
+        <img
+          src={photo}
+          alt={alt}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          style={{ objectPosition: focus }}
+          loading="lazy"
+        />
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <span
+          className={cn(
+            "flex h-11 w-11 items-center justify-center rounded-2xl transition-colors",
+            highlight
+              ? "bg-white/20 text-primary-foreground"
+              : "bg-primary/12 text-primary group-hover:bg-primary group-hover:text-primary-foreground",
+          )}
+        >
+          <Icon className="h-5 w-5" />
+        </span>
+        <h3 className="mt-4 text-xl">{title}</h3>
+        <p
+          className={cn(
+            "mt-2 text-sm",
+            highlight ? "text-primary-foreground/85" : "text-muted-foreground",
+          )}
+        >
+          {body}
+        </p>
+      </div>
+    </article>
+  );
+}
+
+function Community() {
+  const [audience, setAudience] = useState<Audience>("students");
+  const current = AUDIENCES[audience];
+
+  return (
+    <section className="mx-auto max-w-6xl px-5 pb-20">
+      <div className="overflow-hidden rounded-[2rem] border border-border bg-[linear-gradient(120deg,color-mix(in_oklab,var(--primary)_12%,var(--background)),color-mix(in_oklab,var(--accent)_10%,var(--background)))] shadow-soft">
+        <div className="grid lg:grid-cols-[1fr_18rem]">
+          <div className="p-8 sm:p-12">
+            <h2 className="max-w-2xl text-3xl sm:text-4xl">
+              Join the community now and find your ideal college room.
+            </h2>
+
+            <div
+              role="tablist"
+              aria-label="Who Leasy is for"
+              className="mt-8 inline-flex flex-wrap gap-1 rounded-full border border-border bg-card p-1"
+            >
+              {(Object.keys(AUDIENCES) as Audience[]).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={audience === key}
+                  aria-controls="audience-panel"
+                  onClick={() => setAudience(key)}
+                  className={cn(
+                    "rounded-full px-5 py-2 text-sm font-semibold transition-colors",
+                    audience === key
+                      ? "bg-primary text-primary-foreground shadow"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {AUDIENCES[key].label}
+                </button>
+              ))}
+            </div>
+
+            <div
+              id="audience-panel"
+              role="tabpanel"
+              key={audience}
+              className="mt-8 grid gap-8 md:grid-cols-2 animate-in fade-in slide-in-from-bottom-2 duration-500"
+            >
+              <p className="text-muted-foreground sm:text-lg">{current.body}</p>
+              <ul className="space-y-3">
+                {current.points.map((p) => (
+                  <li key={p} className="flex items-start gap-3 text-sm font-medium">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                      <Check className="h-3.5 w-3.5" />
+                    </span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="relative hidden lg:block">
+            <img
+              src={communityPhoto}
+              alt="Two students carrying moving boxes into a new place"
+              className="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WaitlistSection() {
+  return (
+    <section
+      id="waitlist"
+      className="mx-auto grid max-w-6xl scroll-mt-20 gap-10 px-5 pb-20 lg:grid-cols-[1fr_1.1fr]"
+    >
+      <div>
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+          Early access
+        </p>
+        <h2 className="mt-3 text-3xl sm:text-4xl">
+          Join the waitlist to preview the app and see the future of student
+          housing.
+        </h2>
+        <p className="mt-4 text-muted-foreground">
+          Students, landlords, and anyone renting near campus are welcome.
+          Join the waitlist and you'll get instant access to the app preview.
+        </p>
+        <div className="mt-8 rounded-3xl border border-primary/25 bg-primary/5 p-6">
+          <p className="font-display text-lg font-semibold">First 100 students</p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            We're launching soon with early access for our first 100 students.
+          </p>
+        </div>
+      </div>
+      <div>
+        <WaitlistForm />
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  const [open, setOpen] = useState(-1);
+  return (
+    <section id="faq" className="scroll-mt-20 border-t border-border bg-surface">
+      <div className="mx-auto max-w-3xl px-5 py-20">
+        <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+          FAQ
+        </p>
+        <h2 className="mt-3 text-center text-3xl sm:text-4xl md:text-5xl">
+          Questions, answered
+        </h2>
+        <Reveal as="dl" className="mt-10 divide-y divide-border">
+          {FAQS.map(({ q, a }, i) => {
+            const isOpen = open === i;
+            return (
+              <RevealItem key={q} index={i}>
+                <dt>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-${i}`}
+                    className="flex w-full items-center justify-between gap-4 py-5 text-left font-semibold transition-colors hover:text-primary"
+                  >
+                    {q}
+                    <ChevronDown
+                      className={cn(
+                        "h-5 w-5 shrink-0 text-primary transition-transform duration-300",
+                        isOpen && "rotate-180",
+                      )}
+                    />
+                  </button>
+                </dt>
+                <dd
+                  id={`faq-${i}`}
+                  className={cn(
+                    "grid transition-all duration-300 ease-out",
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                  )}
+                >
+                  <div className="overflow-hidden">
+                    <p className="pb-5 text-muted-foreground">{a}</p>
+                  </div>
+                </dd>
+              </RevealItem>
+            );
+          })}
+        </Reveal>
+      </div>
+    </section>
   );
 }

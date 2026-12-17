@@ -3,6 +3,14 @@ import { Button } from "@/components/ui/button";
 import leasyWordmark from "@/assets/leasy-wordmark.png";
 import { BUSINESS_LOCATION, BUSINESS_NAME } from "@/lib/legal";
 
+// Home page sections linked from the header on wide screens.
+const HOME_SECTIONS = [
+  { hash: "why-leasy", label: "Why Leasy" },
+  { hash: "how-it-works", label: "How it works" },
+  { hash: "features", label: "Features" },
+  { hash: "faq", label: "FAQ" },
+];
+
 // Header and footer shared by the public pages (home, about, contact, legal).
 // Each page's <main> has id="main" so the skip link can jump to it.
 export function SiteHeader() {
@@ -20,6 +28,16 @@ export function SiteHeader() {
             <img src={leasyWordmark} alt="Leasy" className="h-8 w-auto" />
           </Link>
           <div className="flex shrink-0 items-center gap-4">
+            {HOME_SECTIONS.map(({ hash, label }) => (
+              <Link
+                key={hash}
+                to="/"
+                hash={hash}
+                className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground lg:block"
+              >
+                {label}
+              </Link>
+            ))}
             <Link
               to="/about"
               className="hidden text-sm text-muted-foreground transition-colors hover:text-foreground sm:block"
