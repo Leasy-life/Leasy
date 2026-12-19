@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bike, Check, CheckCircle2, Users } from "lucide-react";
+import { Bike, Check, CheckCircle2, Video } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Reveal, RevealItem } from "@/components/landing/Reveal";
 import leasyWordmark from "@/assets/leasy-wordmark.png";
@@ -7,16 +7,16 @@ import roomPhoto from "@/assets/room-1.jpg";
 
 const STEPS = [
   {
-    title: "Find verified listings",
-    body: "Browse sublets, rooms, and roommates from posters who confirmed their university email. Every listing will show how far it is from campus.",
+    title: "Tell us what you need",
+    body: "Answer a short questionnaire about your lifestyle, habits, and ideal place. Listing cards will show photos, size, amenities, distance to your school, and how many people are already inquiring, touring, and in final review.",
   },
   {
-    title: "Book a tour in taps",
-    body: "Pick from available tour times, confirm, and show up. No back-and-forth to find a time that works.",
+    title: "Inquire and tour",
+    body: "Send an inquiry. Once the lister accepts, pick from their tour times and tour in person or through a private virtual tour that unlocks at the time you choose.",
   },
   {
-    title: "Track every step",
-    body: "Follow your application from touring to landlord review to a decision. If a poster goes quiet, the listing is released so you can move on.",
+    title: "Get matched",
+    body: "Every step has a deadline, so nobody leaves you hanging. When the lister accepts, you both get each other's contact info and finish the lease directly.",
   },
 ];
 
@@ -39,8 +39,8 @@ export function HowItWorks() {
             A clearer way to find student housing
           </h2>
           <p className="mt-4 text-muted-foreground sm:text-lg">
-            Three steps, one place. No dozen group chats, no guessing where
-            things stand.
+            One place from first inquiry to an accepted match. No dozen group
+            chats, no guessing where things stand.
           </p>
 
           <Reveal as="ol" className="mt-10 space-y-3">
@@ -121,7 +121,7 @@ function ListingScreen() {
         <img
           src={roomPhoto}
           alt=""
-          className="h-40 w-full object-cover"
+          className="h-36 w-full object-cover"
           loading="lazy"
         />
         <div className="p-4">
@@ -139,23 +139,33 @@ function ListingScreen() {
               <Bike className="h-3.5 w-3.5" /> 8 min to campus
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-1 text-secondary-foreground">
-              <Users className="h-3.5 w-3.5" /> Fits a group of 2
+              <Video className="h-3.5 w-3.5" /> Virtual tour
             </span>
           </div>
         </div>
       </div>
-      <div className="mt-3 rounded-2xl border border-border bg-card p-4">
-        <div className="flex items-center justify-between text-sm font-semibold">
-          <span>Poster response window</span>
-          <span className="text-muted-foreground">Ends soon</span>
-        </div>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
-          <div className="h-full w-2/3 rounded-full bg-primary" />
-        </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          If the poster doesn't reply in time, the listing is released, so
-          what you see stays active.
-        </p>
+      <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+        {[
+          ["5", "Inquired"],
+          ["2", "Touring"],
+          ["1", "Final review"],
+        ].map(([n, label]) => (
+          <div key={label} className="rounded-2xl border border-border bg-card p-2.5">
+            <p className="font-display text-lg font-bold text-primary">{n}</p>
+            <p className="text-[11px] font-medium text-muted-foreground">{label}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 flex items-center justify-between rounded-2xl border border-border bg-card p-3 text-sm">
+        <span>
+          <span className="block font-semibold">Landlord · Verified owner</span>
+          <span className="block text-xs text-muted-foreground">
+            Replies on time 96% of the time
+          </span>
+        </span>
+        <span className="rounded-full bg-success/15 px-2.5 py-1 text-xs font-bold text-success">
+          4.8
+        </span>
       </div>
     </>
   );
@@ -168,10 +178,30 @@ const TOUR_DAYS = [
 
 function TourScreen() {
   const [picked, setPicked] = useState<string | null>(null);
+  const [virtual, setVirtual] = useState(false);
   return (
     <>
       <p className="font-display text-lg font-semibold">Book your tour</p>
-      <p className="text-sm text-muted-foreground">Sunny 2-bed near campus</p>
+      <p className="text-sm text-muted-foreground">Inquiry accepted · pick a time</p>
+      <div className="mt-3 grid grid-cols-2 gap-1 rounded-full border border-border bg-card p-1 text-xs font-semibold">
+        {[
+          [false, "In person"],
+          [true, "Virtual tour"],
+        ].map(([v, label]) => (
+          <button
+            key={String(label)}
+            type="button"
+            onClick={() => setVirtual(v as boolean)}
+            aria-pressed={virtual === v}
+            className={cn(
+              "rounded-full py-1.5 transition-colors",
+              virtual === v ? "bg-primary text-primary-foreground" : "text-muted-foreground",
+            )}
+          >
+            {label as string}
+          </button>
+        ))}
+      </div>
       {TOUR_DAYS.map(({ day, times }) => (
         <div key={day} className="mt-4">
           <p className="text-sm font-semibold">{day}</p>
@@ -199,10 +229,17 @@ function TourScreen() {
           </div>
         </div>
       ))}
+      {!picked && (
+        <p className="mt-auto text-xs text-muted-foreground">
+          {virtual
+            ? "The lister's walkthrough stays inside Leasy and only unlocks for both of you at the time you pick."
+            : "The lister has 24 hours to confirm your time."}
+        </p>
+      )}
       {picked && (
         <div className="mt-auto flex items-center gap-2 rounded-2xl bg-success/15 p-3 text-sm font-semibold text-success animate-in fade-in zoom-in-95">
           <CheckCircle2 className="h-5 w-5 shrink-0" />
-          Tour confirmed: {picked}
+          {virtual ? "Virtual tour unlocks" : "Tour requested"}: {picked}
         </div>
       )}
     </>
@@ -210,10 +247,11 @@ function TourScreen() {
 }
 
 const TRACK = [
-  { label: "Tour booked", done: true },
-  { label: "Toured", done: true },
-  { label: "Landlord review", done: false, current: true },
-  { label: "Decision", done: false },
+  { label: "Inquiry accepted", note: "Lister replied within 48 hours", done: true },
+  { label: "Tour time picked", note: "You had 72 hours", done: true },
+  { label: "Tour confirmed", note: "Lister had 24 hours", done: true },
+  { label: "Final review", note: "Decisions due within 72 hours", done: false, current: true },
+  { label: "Matched", note: "Contact info shared with both of you", done: false },
 ];
 
 function TrackScreen() {
@@ -238,7 +276,7 @@ function TrackScreen() {
               {i < TRACK.length - 1 && (
                 <span
                   className={cn(
-                    "h-8 w-0.5",
+                    "h-6 w-0.5",
                     s.done ? "bg-primary" : "bg-border",
                   )}
                 />
@@ -246,15 +284,13 @@ function TrackScreen() {
             </div>
             <div className="pt-0.5">
               <p className="text-sm font-semibold">{s.label}</p>
-              {s.current && (
-                <p className="text-xs text-muted-foreground">In progress</p>
-              )}
+              <p className="text-xs text-muted-foreground">{s.note}</p>
             </div>
           </li>
         ))}
       </ol>
       <div className="mt-auto rounded-2xl border border-border bg-card p-3 text-xs text-muted-foreground">
-        If a poster goes quiet, the listing is released so you can move on.
+        Miss a deadline and the spot moves on, for students and listers alike.
       </div>
     </>
   );
