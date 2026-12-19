@@ -211,3 +211,46 @@
     outline-offset: 2px;
   }
 }
+
+/*
+ * Home page scroll-in animation (src/components/landing/Reveal.tsx).
+ * Items in a group come in 0.5s apart once the group scrolls into view.
+ * Only hidden when JavaScript runs and the visitor allows motion.
+ */
+.reveal-item {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--reveal-index, 0) * 500ms);
+}
+.reveal-item .reveal-img {
+  transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--reveal-index, 0) * 500ms);
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-visible]) .reveal-item {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  [data-reveal]:not([data-visible]) .reveal-item .reveal-img {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes leasy-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-float {
+    animation: leasy-float 5s ease-in-out infinite;
+  }
+  .animate-float-delayed {
+    animation: leasy-float 5s ease-in-out 2.5s infinite;
+  }
+}
