@@ -16,7 +16,7 @@ const STEPS = [
   },
   {
     title: "Get matched",
-    body: "Every step has a deadline, so nobody leaves you hanging. When the lister accepts, you both get each other's contact info and finish the lease directly.",
+    body: "Every step has a clear timeframe, so nobody leaves you hanging. Once you're accepted, you get the lister's contact info to sign your lease.",
   },
 ];
 
@@ -247,11 +247,11 @@ function TourScreen() {
 }
 
 const TRACK = [
-  { label: "Inquiry accepted", note: "Lister replied within 48 hours", done: true },
-  { label: "Tour time picked", note: "You had 72 hours", done: true },
-  { label: "Tour confirmed", note: "Lister had 24 hours", done: true },
-  { label: "Final review", note: "Decisions due within 72 hours", done: false, current: true },
-  { label: "Matched", note: "Contact info shared with both of you", done: false },
+  { label: "Inquiry accepted", note: "Lister replied in 6 hours", done: true },
+  { label: "Tour time picked", note: "Saturday, 11:00 AM", done: true },
+  { label: "Toured", note: "Virtual tour", done: true },
+  { label: "Final review", note: "You'll hear back within 72 hours", done: false, current: true },
+  { label: "Matched", note: "Get the lister's contact info", done: false },
 ];
 
 function TrackScreen() {
@@ -290,7 +290,7 @@ function TrackScreen() {
         ))}
       </ol>
       <div className="mt-auto rounded-2xl border border-border bg-card p-3 text-xs text-muted-foreground">
-        Miss a deadline and the spot moves on, for students and listers alike.
+        No more refreshing group chats. You'll always know what's next.
       </div>
     </>
   );

@@ -41,7 +41,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Leasy is building a two-sided marketplace for off-campus student housing: verified students and listers, deadlines at every step, and virtual tours. Join the waitlist to preview the app.",
+          "Leasy is building a faster, safer way for students to find off-campus housing: verified listings, quick replies, virtual tours, and a clear path from inquiry to move-in. Join the waitlist to preview the app.",
       },
       { property: "og:title", content: "Leasy — Student Housing Made Easier" },
       {
@@ -57,79 +57,74 @@ export const Route = createFileRoute("/")({
 });
 
 const HIGHLIGHTS = [
-  { icon: ShieldCheck, title: "Verified on both sides", body: "Students, landlords, and student listers" },
-  { icon: Clock, title: "Deadlines at every step", body: "From inquiry to acceptance" },
-  { icon: Video, title: "Virtual tours", body: "Private walkthroughs that stay on Leasy" },
-  { icon: BadgeDollarSign, title: "No cut of your rent", body: "Leasy never takes a percentage" },
+  { icon: ShieldCheck, title: "Verified listings", body: "Know who you're renting from" },
+  { icon: Clock, title: "Quick replies", body: "Listers will have to respond on time" },
+  { icon: Video, title: "Virtual tours", body: "Tour from anywhere, on your schedule" },
+  { icon: Eye, title: "No guessing", body: "See exactly where you stand" },
 ];
 
 const PROBLEMS = [
   {
     problem: "Cluttered Facebook pages and Discord servers",
-    fix: "One home for off-campus housing. Full houses, rooms, apartments, co-living, sublets, and lease takeovers will all live in one searchable place.",
+    fix: "One place for off-campus housing. Full houses, rooms, apartments, co-living, and sublets will all be searchable in one spot.",
   },
   {
     problem: "Inconsistent responses",
-    fix: "Every step will have a fixed deadline, like 48 hours for a lister to answer an inquiry. Miss one and it shows on your response rate, for students and listers alike.",
+    fix: "Listers will have a set time to reply at every step, like 48 hours to answer your inquiry, so you're never left on read.",
   },
   {
     problem: "Delayed Results",
-    fix: "Pick a tour time from the lister's calendar, or take a virtual tour. Need a place fast? Instant match will move you to the front of the line.",
+    fix: "Pick a tour time in a few taps, or take a virtual tour. Need a place fast? Instant match will move you to the front of the line.",
   },
   {
     problem: "Vague Information and Possible Scams",
-    fix: "Students will verify a school email, landlords will verify their identity and ownership, and student listers will verify their lease. Listing details will be checked against public data.",
+    fix: "Landlords will verify who they are and that they own the place, and listing details will be checked against public records.",
   },
   {
     problem: "Hidden competition",
-    fix: "Every listing card will show how many people have inquired, are touring, and are in final review, so you know where you stand.",
+    fix: "Every listing will show how many students have inquired, are touring, and are in final review, so you know where you stand.",
   },
 ];
 
 const JOURNEY = [
-  { step: "Inquiry", who: "Student sends an inquiry. The lister accepts or declines.", deadline: "48 hours" },
-  { step: "Pick a tour time", who: "Student picks from the lister's available times.", deadline: "72 hours" },
-  { step: "Confirm the tour", who: "Lister confirms the chosen time.", deadline: "24 hours" },
-  { step: "Tour", who: "In person, or a private virtual tour.", deadline: "Your schedule" },
-  { step: "Final review", who: "Student decides whether to move forward.", deadline: "72 hours" },
-  { step: "Match", who: "Lister accepts. You both get each other's contact info.", deadline: "72 hours" },
+  { step: "Send an inquiry", who: "Found a place you like? Ask about it in one tap.", deadline: "Reply within 48h" },
+  { step: "Pick a tour time", who: "Choose from the lister's open times, in person or virtual.", deadline: "Your pick" },
+  { step: "Tour confirmed", who: "The lister locks in your time, so you can plan around it.", deadline: "Within 24h" },
+  { step: "Take the tour", who: "Walk through in person, or take a private virtual tour.", deadline: "On your schedule" },
+  { step: "Decide", who: "Take a few days to decide whether you want the place.", deadline: "72 hours" },
+  { step: "Get matched", who: "Once you're accepted, you get the lister's contact info to sign the lease.", deadline: "Within 72h" },
 ];
 
-const PROMISES = [
-  "Leasy will never take a percentage of your rent.",
-  "Leasy doesn't own any of the listed properties.",
-  "Leasy can't guarantee approval or a perfect fit, but every step will be clear.",
-];
 
 const AUDIENCES = {
-  students: {
-    label: "Students",
-    body: "Find a full house, a room, an apartment, or a sublet near your school. Verify your school email, tell us what you're looking for, and follow each place from inquiry to match.",
+  room: {
+    label: "Finding a room",
+    body: "Looking for a room, an apartment, or a whole house with friends? Tell Leasy what you need and see places near your school that fit.",
     points: [
       "Listings matched to your lifestyle and needs",
+      "Photos, amenities, and distance to campus up front",
       "See how many others are inquiring and touring",
       "Tour in person or virtually",
-      "Instant match when you need a place fast",
     ],
   },
-  listers: {
-    label: "Landlords & managers",
-    body: "Post your property and hear from verified students who are ready to tour. Set your tour times, review applicants, and accept the right fit.",
+  sublet: {
+    label: "Need a sublet",
+    body: "Summer internship, a semester away, or just need a place for a few months? Find sublets and lease takeovers from verified students.",
     points: [
-      "Verified owner badge after an identity and ownership check",
-      "Only enrolled, school-email verified students",
-      "Hide your exact address and show the general area",
-      "Build a profile score by replying on time",
+      "Sublets and lease takeovers in one place",
+      "Students verify their lease before they post",
+      "Clear move-in dates and terms",
+      "Quick replies at every step",
     ],
   },
-  studentListers: {
-    label: "Subleasing students",
-    body: "Moving out early, studying abroad, or graduating? List your room for a sublease or lease transfer and find someone to take over.",
+  fast: {
+    label: "Need it fast",
+    body: "Running out of time before the semester starts? Instant match moves you to the front of the line so you hear back sooner.",
     points: [
-      "Verify your residency by uploading your lease",
-      "Your lease file is deleted right after verification",
-      "No subscription to post your room",
-      "Instant match if you need someone fast",
+      "Skip the line at each step",
+      "Listers respond to you first",
+      "Virtual tours you can take right away",
+      "Get a decision sooner",
     ],
   },
 } as const;
@@ -143,27 +138,27 @@ const FAQS = [
   },
   {
     q: "Who can use Leasy?",
-    a: "Students enrolled at any university, at any level, who are looking for housing. Listers include landlords, property managers, and students who want to sublease or transfer their lease.",
+    a: "Any student enrolled at a university, at any level, who's looking for off-campus housing.",
   },
   {
-    q: "How does verification work?",
-    a: "Students will confirm enrollment with a school email. Landlords and property managers will verify their identity and ownership of the property. Student listers will upload their lease, which is deleted right after it's verified.",
+    q: "How do I know a listing is real?",
+    a: "Listers will verify who they are before they post. Landlords will confirm they own the property, students subleasing will confirm their lease, and listing details will be checked against public records.",
   },
   {
-    q: "What happens if someone doesn't reply?",
-    a: "Every step will have a deadline. If a student or lister misses one, it counts against their response rate and they lose that spot, so the process keeps moving.",
+    q: "What if a lister doesn't reply?",
+    a: "Listers will have a set time to reply at every step, like 48 hours to answer your inquiry. If they miss it, it shows on their profile and you can move on.",
   },
   {
     q: "How do virtual tours work?",
-    a: "Listers will film a walkthrough of the whole space plus each amenity. The tour stays inside Leasy and unlocks for both sides at the time the student picks. You can still book an in-person tour.",
+    a: "Listers will film a walkthrough of the whole place plus each amenity. The tour stays private on Leasy and unlocks at the time you pick. You can still book an in-person tour.",
   },
   {
     q: "What is instant match?",
-    a: "For students who need housing fast, or listers who need someone to take over a lease fast. For a one-time fee, you'll skip the line at each stage and the lister responds to you first. It doesn't guarantee acceptance.",
+    a: "If you need a place fast, instant match moves you to the front of the line at each step, so the lister responds to you first. It doesn't guarantee you'll be accepted.",
   },
   {
-    q: "How much does Leasy cost?",
-    a: "Joining the waitlist is free. Pricing isn't set yet. Leasy will earn from matching fees and subscriptions, never from a percentage of your rent.",
+    q: "Can I search with my roommates?",
+    a: "Roommate matching and group search are planned for a later version. For now, you can each join the waitlist.",
   },
 ];
 
@@ -203,23 +198,16 @@ function Hero() {
             Housing is hard.
             <br />
             We make it{" "}
-            <span className="relative inline-block">
-              <img
-                src={leasyWordmark}
-                alt="Leasy"
-                className="relative z-10 inline-block h-[0.95em] w-auto align-[-0.12em]"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-[-0.08em] h-[0.3em] rounded-sm bg-primary/20"
-              />
-            </span>
+            <img
+              src={leasyWordmark}
+              alt="Leasy"
+              className="inline-block h-[1.3em] w-auto align-[-0.32em]"
+            />
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base text-muted-foreground sm:text-lg lg:mx-0">
-            Spend less time chasing replies. Leasy is being built to connect
-            students with verified landlords, property managers, and
-            subleasing students, with clear deadlines from first inquiry to
-            accepted match.
+            Spend less time chasing replies. Leasy is being built to help you
+            find verified rooms, apartments, and sublets near campus, tour on
+            your schedule, and always know where you stand.
           </p>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Button asChild size="lg" className="w-full rounded-full sm:w-auto">
@@ -236,7 +224,7 @@ function Hero() {
           </div>
           <p className="mt-6 flex items-center justify-center gap-2 text-sm text-muted-foreground lg:justify-start">
             <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
-            Verified students. Verified listers. No cut of your rent.
+            Verified listings. Quick replies. Built for students.
           </p>
         </div>
 
@@ -378,14 +366,14 @@ function Journey() {
     <section className="mx-auto max-w-6xl px-5 py-20">
       <div className="max-w-2xl">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-          From inquiry to match
+          From inquiry to move-in
         </p>
         <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl">
-          Every step is on the clock
+          You'll always know what's next
         </h2>
         <p className="mt-4 text-muted-foreground sm:text-lg">
-          Students and listers will both have deadlines. Miss one and it shows
-          on your response rate, and the spot moves on.
+          Every step will have a clear timeframe, so you're never stuck
+          waiting on a reply.
         </p>
       </div>
       <Reveal as="ol" className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -404,16 +392,6 @@ function Journey() {
               <h3 className="mt-4 text-xl">{step}</h3>
               <p className="mt-1.5 text-sm text-muted-foreground">{who}</p>
             </div>
-          </RevealItem>
-        ))}
-      </Reveal>
-      <Reveal className="mt-10 grid gap-3 rounded-3xl border border-border bg-surface p-6 sm:grid-cols-3">
-        {PROMISES.map((p, i) => (
-          <RevealItem key={p} index={i} className="flex items-start gap-3 text-sm font-medium">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <Check className="h-3.5 w-3.5" />
-            </span>
-            {p}
           </RevealItem>
         ))}
       </Reveal>
@@ -457,11 +435,11 @@ function Features() {
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/20 backdrop-blur">
                 <ShieldCheck className="h-5 w-5" />
               </span>
-              <h3 className="mt-4 text-2xl">Verified on Both Sides</h3>
+              <h3 className="mt-4 text-2xl">Real, Verified Listings</h3>
               <p className="mt-2 text-sm text-white/85">
-                Students will verify a school email. Landlords and property
-                managers will verify identity and ownership. Student listers
-                will verify their lease.
+                Every lister will be verified before they can post, and listing
+                details will be checked against public records, so you know the
+                place is real.
               </p>
             </div>
           </article>
@@ -472,8 +450,8 @@ function Features() {
             photo={fastPhoto}
             alt="Student checking a reply on her phone"
             icon={Clock}
-            title="Response Deadlines"
-            body="Every step will have a fixed deadline, and lister profiles will show their response rate."
+            title="Quick Replies"
+            body="Listers will have a set time to reply at every step, and their profiles will show how reliably they respond."
             highlight
           />
         </RevealItem>
@@ -495,7 +473,7 @@ function Features() {
             alt="Student with a laptop reading a message on her phone"
             icon={Star}
             title="Scores and Reviews"
-            body="Lister profiles will carry a Leasy score for responsiveness and up-to-date tours, plus reviews from students."
+            body="See a lister's score for responsiveness and up-to-date tours, plus reviews from other students."
           />
         </RevealItem>
 
@@ -505,7 +483,7 @@ function Features() {
             alt="Friends unpacking moving boxes outside"
             icon={Rocket}
             title="Instant Match"
-            body="Need a place, or someone to take over your lease, fast? Skip the line at each stage."
+            body="Need a place fast? Skip the line at each step and get a decision sooner."
             focus="center 40%"
           />
         </RevealItem>
@@ -528,8 +506,7 @@ function Features() {
               <h3 className="mt-4 text-xl">Know the Area</h3>
               <p className="mt-2 text-sm text-muted-foreground">
                 See distance to school, transit, and shops, plus a summary of
-                the neighborhood tailored to you. Listers can hide their exact
-                address and show the general area.
+                the neighborhood tailored to what you care about.
               </p>
               <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Travel mode">
                 {(Object.keys(MODES) as (keyof typeof MODES)[]).map((m) => {
@@ -634,7 +611,7 @@ function FeatureCard({
 }
 
 function Community() {
-  const [audience, setAudience] = useState<Audience>("students");
+  const [audience, setAudience] = useState<Audience>("room");
   const current = AUDIENCES[audience];
 
   return (
@@ -648,7 +625,7 @@ function Community() {
 
             <div
               role="tablist"
-              aria-label="Who Leasy is for"
+              aria-label="What you're looking for"
               className="mt-8 inline-flex flex-wrap gap-1 rounded-full border border-border bg-card p-1"
             >
               {(Object.keys(AUDIENCES) as Audience[]).map((key) => (
@@ -719,8 +696,8 @@ function WaitlistSection() {
           housing.
         </h2>
         <p className="mt-4 text-muted-foreground">
-          Students, landlords, and anyone renting near campus are welcome.
-          Join the waitlist and you'll get instant access to the app preview.
+          Be one of the first students to try Leasy. Join the waitlist and
+          you'll get instant access to the app preview.
         </p>
         <div className="mt-8 rounded-3xl border border-primary/25 bg-primary/5 p-6">
           <p className="font-display text-lg font-semibold">First 100 students</p>
