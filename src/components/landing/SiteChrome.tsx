@@ -27,7 +27,13 @@ export function SiteHeader() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
           <Link to="/" className="flex min-w-0 items-center gap-2.5">
             <img src={leasySymbol} alt="" className="h-10 w-10 sm:h-11 sm:w-11" />
-            <img src={leasyWordmark} alt="Leasy" className="h-9 w-auto sm:h-10" />
+            {/* The wordmark PNG sits high (the "y" tail fills the bottom), so nudge it
+                down to line the letters up with the symbol's center. */}
+            <img
+              src={leasyWordmark}
+              alt="Leasy"
+              className="h-9 w-auto translate-y-[12.5%] sm:h-10"
+            />
           </Link>
           <div className="flex shrink-0 items-center gap-5">
             {HOME_SECTIONS.map(({ hash, label }) => (
