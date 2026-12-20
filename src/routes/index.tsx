@@ -198,10 +198,12 @@ function Hero() {
             Housing is hard.
             <br />
             We make it{" "}
+            {/* The letters' baseline sits at 168/258 of the PNG's height, so drop
+                the image by the rest (0.35 x 1.3em) to line it up with the text. */}
             <img
               src={leasyWordmark}
               alt="Leasy"
-              className="inline-block h-[1.3em] w-auto align-[-0.32em]"
+              className="inline-block h-[1.3em] w-auto align-[-0.454em]"
             />
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base text-muted-foreground sm:text-lg lg:mx-0">
