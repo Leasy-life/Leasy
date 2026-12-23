@@ -16,7 +16,6 @@ import {
   BadgeDollarSign,
   Star,
   Rocket,
-  Hourglass,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -86,14 +85,6 @@ const PROBLEMS = [
   },
 ];
 
-const JOURNEY = [
-  { step: "Send an inquiry", who: "Found a place you like? Ask about it in one tap.", deadline: "Reply within 48h" },
-  { step: "Pick a tour time", who: "Choose from the lister's open times, in person or virtual.", deadline: "Your pick" },
-  { step: "Tour confirmed", who: "The lister locks in your time, so you can plan around it.", deadline: "Within 24h" },
-  { step: "Take the tour", who: "Walk through in person, or take a private virtual tour.", deadline: "On your schedule" },
-  { step: "Decide", who: "Take a few days to decide whether you want the place.", deadline: "72 hours" },
-  { step: "Get matched", who: "Once you're accepted, you get the lister's contact info to sign the lease.", deadline: "Within 72h" },
-];
 
 
 const AUDIENCES = {
@@ -172,7 +163,6 @@ function Landing() {
         <HighlightStrip />
         <WhyLeasy />
         <HowItWorks />
-        <Journey />
         <Features />
         <Community />
         <WaitlistSection />
@@ -363,44 +353,6 @@ function WhyLeasy() {
   );
 }
 
-function Journey() {
-  return (
-    <section className="mx-auto max-w-6xl px-5 py-20">
-      <div className="max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-          From inquiry to move-in
-        </p>
-        <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl">
-          You'll always know what's next
-        </h2>
-        <p className="mt-4 text-muted-foreground sm:text-lg">
-          Every step will have a clear timeframe, so you're never stuck
-          waiting on a reply.
-        </p>
-      </div>
-      <Reveal as="ol" className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {JOURNEY.map(({ step, who, deadline }, i) => (
-          <RevealItem as="li" key={step} index={i}>
-            <div className="group flex h-full flex-col rounded-3xl border border-border bg-card p-6 shadow-soft transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lift">
-              <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/12 font-display text-lg font-bold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  {i + 1}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
-                  <Hourglass className="h-3.5 w-3.5" />
-                  {deadline}
-                </span>
-              </div>
-              <h3 className="mt-4 text-xl">{step}</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{who}</p>
-            </div>
-          </RevealItem>
-        ))}
-      </Reveal>
-    </section>
-  );
-}
-
 const MODES = {
   bike: { icon: Bike, label: "Bike", note: "About 8 minutes by bike" },
   car: { icon: Car, label: "Car", note: "About 4 minutes by car" },
@@ -412,7 +364,7 @@ function Features() {
   const ModeIcon = MODES[mode].icon;
 
   return (
-    <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-5 pb-20">
+    <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-20">
       <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
         Features
       </p>
